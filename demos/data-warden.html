@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA WARDEN // CRUD Defender Ultimate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #070a12;
+            --panel-bg: #0d1322;
+            --text-main: #e5e7eb;
+            --create-color: #10b981;
+            --read-color: #3b82f6;
+            --update-color: #f59e0b;
+            --delete-color: #ef4444;
+            --font: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Screen Shake Animation */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            20% { transform: translate(-3px, 0px) rotate(-1deg); }
+            40% { transform: translate(3px, 2px) rotate(1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            80% { transform: translate(3px, 1px) rotate(-1deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        .shaking {
+            animation: shake 0.25s ease-in-out;
+        }
+
+        #game-container {
+            width: 850px;
+            height: 650px;
+            background-color: var(--panel-bg);
+            border: 2px solid #1f2937;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.15);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* CRT Scanline Overlay */
+        #game-container::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 15;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Header HUD */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid #1f2937;
+            z-index: 10;
+        }
+
+        .hud-item {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hud-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Play Arena & Canvas */
+        #arena {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #111a2e 0%, #070a12 100%);
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .danger-line {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--delete-color);
+            box-shadow: 0 0 15px var(--delete-color);
+            z-index: 4;
+        }
+
+        /* Incoming Data Cards */
+        .request-card {
+            position: absolute;
+            width: 195px;
+            padding: 10px 12px;
+            background: rgba(31, 41, 55, 0.95);
+            border: 2px solid #374151;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            z-index: 6;
+        }
+
+        .request-card.selected {
+            border-color: #818cf8;
+            box-shadow: 0 0 16px rgba(129, 140, 248, 0.8);
+            transform: scale(1.05);
+        }
+
+        .request-card.malicious {
+            border-color: var(--delete-color);
+            animation: pulse-red 1s infinite alternate;
+        }
+
+        @keyframes pulse-red {
+            from { box-shadow: 0 0 5px var(--delete-color); }
+            to { box-shadow: 0 0 15px var(--delete-color); }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .card-id {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .method-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #000;
+        }
+
+        .badge-create { background: var(--create-color); }
+        .badge-read { background: var(--read-color); }
+        .badge-update { background: var(--update-color); }
+        .badge-delete { background: var(--delete-color); }
+
+        .card-payload {
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #f3f4f6;
+        }
+
+        /* Powers Bar */
+        #powers-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            border-top: 1px solid #1f2937;
+            z-index: 10;
+        }
+
+        .power-btn {
+            background: #1e293b;
+            border: 1px solid #3b82f6;
+            color: #60a5fa;
+            padding: 6px 14px;
+            font-family: var(--font);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .power-btn:disabled {
+            opacity: 0.4;
+            border-color: #4b5563;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Controls Section */
+        #controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-top: 1px solid #1f2937;
+            z-index: 10;
+        }
+
+        .btn-crud {
+            background: transparent;
+            border: 2px solid;
+            border-radius: 6px;
+            padding: 10px;
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-crud span {
+            font-size: 0.6rem;
+            opacity: 0.6;
+        }
+
+        .btn-create { border-color: var(--create-color); color: var(--create-color); }
+        .btn-create:hover { background: var(--create-color); color: #000; }
+
+        .btn-read   { border-color: var(--read-color); color: var(--read-color); }
+        .btn-read:hover   { background: var(--read-color); color: #000; }
+
+        .btn-update { border-color: var(--update-color); color: var(--update-color); }
+        .btn-update:hover { background: var(--update-color); color: #000; }
+
+        .btn-delete { border-color: var(--delete-color); color: var(--delete-color); }
+        .btn-delete:hover { background: var(--delete-color); color: #000; }
+
+        .btn-crud:active { transform: scale(0.95); }
+
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(7, 10, 18, 0.92);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+        }
+
+        .overlay h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        .overlay p {
+            color: #9ca3af;
+            margin-bottom: 20px;
+            max-width: 460px;
+            text-align: center;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .btn-start {
+            background: var(--create-color);
+            color: #000;
+            border: none;
+            padding: 12px 32px;
+            font-family: var(--font);
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-start:hover {
+            transform: scale(1.05);
+            background: #34d399;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <!-- Header HUD -->
+    <header>
+        <div class="hud-item">SYS_SCORE <span id="score" class="hud-value">0000</span></div>
+        <div class="hud-item">STREAK <span id="streak" class="hud-value">0x</span></div>
+        <div class="hud-item">MULTIPLIER <span id="multiplier" class="hud-value" style="color: var(--update-color);">1.0x</span></div>
+        <div class="hud-item">SYS_HEALTH <span id="health" class="hud-value" style="color: var(--create-color);">100%</span></div>
+    </header>
+
+    <!-- Game Arena -->
+    <div id="arena">
+        <canvas id="particle-canvas"></canvas>
+        <div class="danger-line"></div>
+    </div>
+
+    <!-- Power-Ups Hotbar -->
+    <div id="powers-bar">
+        <button id="btn-flush" class="power-btn" onclick="usePower('FLUSH')">[SPACE] FLUSH BUFFER (15s)</button>
+        <button id="btn-slow" class="power-btn" onclick="usePower('SLOW')">[E] RATE LIMIT (20s)</button>
+    </div>
+
+    <!-- CRUD Controls -->
+    <div id="controls">
+        <button class="btn-crud btn-create" onclick="processAction('CREATE')">[C] CREATE <span>KEY: C / 1</span></button>
+        <button class="btn-crud btn-read" onclick="processAction('READ')">[R] READ <span>KEY: R / 2</span></button>
+        <button class="btn-crud btn-update" onclick="processAction('UPDATE')">[U] UPDATE <span>KEY: U / 3</span></button>
+        <button class="btn-crud btn-delete" onclick="processAction('DELETE')">[D] DELETE <span>KEY: D / 4</span></button>
+    </div>
+
+    <!-- Start Overlay -->
+    <div id="start-screen" class="overlay">
+        <h1>DATA WARDEN</h1>
+        <p>Target HTTP & DB requests with matching CRUD operations before server line breach. Intercept SQL injections with <b>DELETE</b>!</p>
+        <button class="btn-start" onclick="startGame()">INITIALIZE SYSTEM</button>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-screen" class="overlay hidden">
+        <h1 style="color: var(--delete-color); text-shadow: 0 0 10px var(--delete-color);">SYSTEM CRASH</h1>
+        <p>Database integrity compromised.<br>Final Score: <span id="final-score" style="color: #fff; font-weight: bold;">0</span></p>
+        <button class="btn-start" onclick="startGame()">REBOOT SYSTEM</button>
+    </div>
+</div>
+
+<script>
+    // Web Audio Synthesizer
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'success') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.setValueAtTime(110, now + 0.08);
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.2);
+        } else if (type === 'breach') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(100, now);
+            osc.frequency.linearRampToValueAtTime(40, now + 0.25);
+            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+        } else if (type === 'powerup') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.exponentialRampToValueAtTime(600, now + 0.15);
+            osc.frequency.exponentialRampToValueAtTime(1200, now + 0.3);
+            gain.gain.setValueAtTime(0.25, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        }
+    }
+
+    // Particle System Engine
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = arena.clientWidth;
+        canvas.height = arena.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function spawnExplosion(x, y, color) {
+        for (let i = 0; i < 20; i++) {
+            particles.push({
+                x, y,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                radius: Math.random() * 3 + 2,
+                color,
+                alpha: 1,
+                decay: Math.random() * 0.03 + 0.02
+            });
+        }
+    }
+
+    function updateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    // Game Definitions
+    const TYPES = ['CREATE', 'READ', 'UPDATE', 'DELETE'];
+    const DUMMY_PAYLOADS = {
+        CREATE: ['POST /users', 'INSERT INTO logs', 'NEW record_01', 'PUT /register'],
+        READ: ['GET /profile', 'SELECT * FROM db', 'FETCH metadata', 'GET /analytics'],
+        UPDATE: ['PATCH /user/404', 'UPDATE records', 'SET status=active', 'PUT /settings'],
+        DELETE: ['DELETE /user/12', 'DROP TABLE temp', 'REMOVE key_99', 'PURGE cache']
+    };
+    const MALICIOUS_PAYLOADS = ["' OR 1=1 --", "DROP TABLE users;", "DELETE FROM *", "EXEC xp_cmdshell"];
+
+    let score = 0;
+    let health = 100;
+    let streak = 0;
+    let multiplier = 1.0;
+    let activeCards = [];
+    let selectedCard = null;
+    let gameInterval = null;
+    let spawnInterval = null;
+    let gameSpeed = 1.0;
+    let isPlaying = false;
+    let slowTimeRemaining = 0;
+
+    // Cooldown States
+    let cooldowns = { FLUSH: 0, SLOW: 0 };
+
+    const arena = document.getElementById('arena');
+    const container = document.getElementById('game-container');
+    const scoreEl = document.getElementById('score');
+    const streakEl = document.getElementById('streak');
+    const multiplierEl = document.getElementById('multiplier');
+    const healthEl = document.getElementById('health');
+
+    function startGame() {
+        resizeCanvas();
+        score = 0;
+        health = 100;
+        streak = 0;
+        multiplier = 1.0;
+        gameSpeed = 1.0;
+        cooldowns = { FLUSH: 0, SLOW: 0 };
+        activeCards.forEach(c => c.element.remove());
+        activeCards = [];
+        particles = [];
+        selectedCard = null;
+        isPlaying = true;
+
+        updateHUD();
+        updateCooldownsUI();
+
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('game-over-screen').classList.add('hidden');
+
+        clearInterval(gameInterval);
+        clearInterval(spawnInterval);
+
+        gameInterval = setInterval(gameLoop, 1000 / 60);
+        spawnInterval = setInterval(spawnRequest, 1800);
+        spawnRequest();
+    }
+
+    function spawnRequest() {
+        if (!isPlaying) return;
+
+        const isMalicious = Math.random() < 0.15;
+        let type = TYPES[Math.floor(Math.random() * TYPES.length)];
+        let payload = "";
+
+        if (isMalicious) {
+            type = 'DELETE';
+            payload = MALICIOUS_PAYLOADS[Math.floor(Math.random() * MALICIOUS_PAYLOADS.length)];
+        } else {
+            const payloads = DUMMY_PAYLOADS[type];
+            payload = payloads[Math.floor(Math.random() * payloads.length)];
+        }
+
+        const cardEl = document.createElement('div');
+        cardEl.className = `request-card ${isMalicious ? 'malicious' : ''}`;
+        
+        const xPos = Math.random() * (arena.clientWidth - 210); 
+        cardEl.style.left = `${xPos}px`;
+        cardEl.style.top = `-80px`;
+
+        const methodBadgeClass = `badge-${type.toLowerCase()}`;
+
+        cardEl.innerHTML = `
+            <div class="card-header">
+                <span class="card-id">REQ_${Math.floor(1000 + Math.random() * 9000)}</span>
+                <span class="method-badge ${methodBadgeClass}">${type}</span>
+            </div>
+            <div class="card-payload">${payload}</div>
+        `;
+
+        const cardData = {
+            element: cardEl,
+            type: type,
+            y: -80,
+            x: xPos,
+            isMalicious: isMalicious,
+            speed: (0.9 + Math.random() * 0.6) * gameSpeed
+        };
+
+        cardEl.addEventListener('click', () => selectCard(cardData));
+
+        arena.appendChild(cardEl);
+        activeCards.push(cardData);
+
+        if (!selectedCard) selectCard(cardData);
+    }
+
+    function gameLoop() {
+        updateParticles();
+        const maxY = arena.clientHeight - 65;
+
+        // Manage cooldowns
+        if (slowTimeRemaining > 0) slowTimeRemaining--;
+
+        for (let i = activeCards.length - 1; i >= 0; i--) {
+            const card = activeCards[i];
+            const currentSpeed = slowTimeRemaining > 0 ? card.speed * 0.5 : card.speed;
+            card.y += currentSpeed;
+            card.element.style.top = `${card.y}px`;
+
+            if (card.y >= maxY) {
+                triggerDamage(card.isMalicious ? 25 : 15);
+                removeCard(card);
+            }
+        }
+    }
+
+    function triggerDamage(amount) {
+        playSound('breach');
+        container.classList.add('shaking');
+        setTimeout(() => container.classList.remove('shaking'), 250);
+        
+        streak = 0;
+        multiplier = 1.0;
+        health = Math.max(0, health - amount);
+        updateHUD();
+
+        if (health <= 0) endGame();
+    }
+
+    function selectCard(card) {
+        if (selectedCard) selectedCard.element.classList.remove('selected');
+        selectedCard = card;
+        if (card) card.element.classList.add('selected');
+    }
+
+    function processAction(actionType) {
+        if (!selectedCard || !isPlaying) return;
+
+        if (selectedCard.type === actionType) {
+            playSound('success');
+            streak++;
+            if (streak % 5 === 0 && multiplier < 3.0) multiplier += 0.5;
+
+            const gainedPoints = Math.round(100 * multiplier);
+            score += gainedPoints;
+            gameSpeed += 0.015;
+
+            // Colors for particles
+            const colors = {
+                CREATE: '#10b981', READ: '#3b82f6',
+                UPDATE: '#f59e0b', DELETE: '#ef4444'
+            };
+            spawnExplosion(selectedCard.x + 90, selectedCard.y + 30, colors[actionType]);
+
+            removeCard(selectedCard);
+        } else {
+            playSound('error');
+            streak = 0;
+            multiplier = 1.0;
+            triggerDamage(10);
+
+            selectedCard.element.style.backgroundColor = '#451a1a';
+            setTimeout(() => {
+                if (selectedCard && selectedCard.element) 
+                    selectedCard.element.style.backgroundColor = 'rgba(31, 41, 55, 0.95)';
+            }, 200);
+        }
+
+        updateHUD();
+    }
+
+    function removeCard(card) {
+        card.element.remove();
+        activeCards = activeCards.filter(c => c !== card);
+        if (selectedCard === card) {
+            selectedCard = null;
+            if (activeCards.length > 0) {
+                const lowest = activeCards.reduce((prev, curr) => (prev.y > curr.y) ? prev : curr);
+                selectCard(lowest);
+            }
+        }
+    }
+
+    function usePower(powerType) {
+        if (!isPlaying || cooldowns[powerType] > 0) return;
+
+        playSound('powerup');
+
+        if (powerType === 'FLUSH') {
+            activeCards.forEach(card => {
+                spawnExplosion(card.x + 90, card.y + 30, '#818cf8');
+                card.element.remove();
+            });
+            activeCards = [];
+            selectedCard = null;
+            startCooldown('FLUSH', 15);
+        } else if (powerType === 'SLOW') {
+            slowTimeRemaining = 300; // 5 seconds at 60 FPS
+            startCooldown('SLOW', 20);
+        }
+    }
+
+    function startCooldown(powerType, seconds) {
+        cooldowns[powerType] = seconds;
+        updateCooldownsUI();
+
+        const timer = setInterval(() => {
+            cooldowns[powerType]--;
+            updateCooldownsUI();
+            if (cooldowns[powerType] <= 0) clearInterval(timer);
+        }, 1000);
+    }
+
+    function updateCooldownsUI() {
+        const btnFlush = document.getElementById('btn-flush');
+        const btnSlow = document.getElementById('btn-slow');
+
+        btnFlush.disabled = cooldowns.FLUSH > 0;
+        btnFlush.textContent = cooldowns.FLUSH > 0 ? `FLUSH (${cooldowns.FLUSH}s)` : '[SPACE] FLUSH BUFFER';
+
+        btnSlow.disabled = cooldowns.SLOW > 0;
+        btnSlow.textContent = cooldowns.SLOW > 0 ? `RATE LIMIT (${cooldowns.SLOW}s)` : '[E] RATE LIMIT';
+    }
+
+    function updateHUD() {
+        scoreEl.textContent = score.toString().padStart(4, '0');
+        streakEl.textContent = `${streak}x`;
+        multiplierEl.textContent = `${multiplier.toFixed(1)}x`;
+        healthEl.textContent = `${health}%`;
+
+        if (health > 50) healthEl.style.color = 'var(--create-color)';
+        else if (health > 25) healthEl.style.color = 'var(--update-color)';
+        else healthEl.style.color = 'var(--delete-color)';
+    }
+
+    function endGame() {
+        isPlaying = false;
+        clearInterval(gameInterval);
+        clearInterval(spawnInterval);
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('game-over-screen').classList.remove('hidden');
+    }
+
+    // Keyboard Controls
+    document.addEventListener('keydown', (e) => {
+        if (!isPlaying) return;
+
+        const key = e.key.toUpperCase();
+        if (key === 'C' || key === '1') processAction('CREATE');
+        if (key === 'R' || key === '2') processAction('READ');
+        if (key === 'U' || key === '3') processAction('UPDATE');
+        if (key === 'D' || key === '4') processAction('DELETE');
+
+        if (e.code === 'Space') {
+            e.preventDefault();
+            usePower('FLUSH');
+        }
+        if (key === 'E') usePower('SLOW');
+
+        if (e.key === 'ArrowRight' || e.key === 'Tab') {
+            e.preventDefault();
+            if (activeCards.length > 0) {
+                const currentIndex = activeCards.indexOf(selectedCard);
+                const nextIndex = (currentIndex + 1) % activeCards.length;
+                selectCard(activeCards[nextIndex]);
+            }
+        }
+    });
+</script>
+</body>
+</html>

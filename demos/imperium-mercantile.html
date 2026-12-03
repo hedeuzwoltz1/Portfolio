@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperium Mercantile – Premium Retail & Product Sales</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — Enterprise Color System (HSL)
+   ═══════════════════════════════════════════════════════ */
+:root {
+  /* --- Z-Index Scale --- */
+  --z-below: -1;
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-drawer: 300;
+  --z-toast: 400;
+  --z-modal: 500;
+  --z-spinner: 600;
+
+  /* --- Primary Palette --- */
+  --gold: hsl(43, 55%, 54%);
+  --gold-l: hsl(40, 70%, 88%);
+  --gold-d: hsl(42, 48%, 44%);
+  --amber: hsl(38, 92%, 50%);
+  --amber-d: hsl(36, 88%, 44%);
+
+  /* --- Neutral / Surfaces (Light) --- */
+  --dk: hsl(0, 0%, 4%);
+  --dk2: hsl(0, 0%, 8%);
+  --dk3: hsl(0, 0%, 12%);
+  --dk4: hsl(0, 0%, 17%);
+  --lt: hsl(40, 20%, 98%);
+  --lt2: hsl(36, 18%, 93%);
+  --lt3: hsl(34, 14%, 87%);
+  --lt4: hsl(32, 10%, 82%);
+
+  /* --- Semantic / State --- */
+  --ok: hsl(160, 84%, 39%);
+  --err: hsl(0, 91%, 71%);
+  --inf: hsl(217, 91%, 60%);
+  --wrn: hsl(45, 93%, 47%);
+
+  /* --- Surface & Text (Light Theme) --- */
+  --bg: var(--lt);
+  --bg-surface: hsl(0, 0%, 100%);
+  --bg-elevated: hsl(0, 0%, 100%);
+  --bg-muted: var(--lt2);
+  --fg: hsl(0, 0%, 24%);
+  --fg-muted: hsl(0, 0%, 42%);
+  --fg-subtle: hsl(0, 0%, 61%);
+  --fg-on-dark: hsl(0, 0%, 100%);
+  --border: var(--lt3);
+  --border-strong: var(--lt4);
+
+  /* --- Radii --- */
+  --rx: 6px;
+  --rs: 10px;
+  --rm: 14px;
+  --rl: 18px;
+  --rxl: 22px;
+  --r2xl: 28px;
+
+  /* --- Shadows (Elevation) --- */
+  --sh-sm: 0 1px 3px hsl(0 0% 0% / .06);
+  --sh-md: 0 4px 12px hsl(0 0% 0% / .08);
+  --sh-lg: 0 8px 30px hsl(0 0% 0% / .12);
+  --sh-xl: 0 20px 60px hsl(0 0% 0% / .18);
+
+  /* --- Transitions --- */
+  --ease-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-spring: cubic-bezier(.175, .885, .32, 1.275);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+
+  /* --- Header Height --- */
+  --header-h: 72px;
+  --header-h-sc: 56px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DARK THEME OVERRIDES
+   ═══════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg: hsl(0, 0%, 6%);
+  --bg-surface: hsl(0, 0%, 10%);
+  --bg-elevated: hsl(0, 0%, 14%);
+  --bg-muted: hsl(0, 0%, 12%);
+  --fg: hsl(0, 0%, 92%);
+  --fg-muted: hsl(0, 0%, 68%);
+  --fg-subtle: hsl(0, 0%, 48%);
+  --fg-on-dark: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 18%);
+  --border-strong: hsl(0, 0%, 24%);
+  --lt: var(--bg);
+  --lt2: var(--bg-muted);
+  --lt3: var(--border);
+  --lt4: var(--border-strong);
+  --sh-sm: 0 1px 3px hsl(0 0% 0% / .25);
+  --sh-md: 0 4px 12px hsl(0 0% 0% / .3);
+  --sh-lg: 0 8px 30px hsl(0 0% 0% / .35);
+  --sh-xl: 0 20px 60px hsl(0 0% 0% / .4);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+::selection { background: var(--gold); color: #fff; }
+.fd { font-family: 'Poppins', system-ui, sans-serif; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.2;
+}
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 4px;
+  font-size: .65rem;
+  display: inline-block;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* --- Focus Visible --- */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --- Skip Link --- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  background: var(--gold);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--rs);
+  font-weight: 600;
+  z-index: var(--z-spinner);
+  transition: top .2s;
+}
+.skip-link:focus { top: 16px; }
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* --- Dynamic Text Protection --- */
+.flex-item, [class*="col-"] { min-width: 0; }
+p, span, li, td, th, label, .hd, .fqbi { overflow-wrap: anywhere; }
+
+/* ═══════════════════════════════════════════════════════
+   BUTTONS — Touch targets >= 48px
+   ═══════════════════════════════════════════════════════ */
+.btn-g {
+  background: linear-gradient(135deg, var(--gold), var(--gold-d));
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 16px hsl(43 55% 54% / .3);
+  transition: all var(--dur-base) var(--ease-out);
+  border-radius: var(--rm);
+  position: relative;
+  overflow: hidden;
+  min-height: 48px;
+  padding: .65rem 1.5rem;
+}
+.btn-g:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px hsl(43 55% 54% / .4); }
+.btn-g:active { transform: translateY(0); }
+.btn-g::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, hsl(0 0% 100% / .15), transparent); pointer-events: none; }
+
+.btn-og {
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  font-weight: 600;
+  transition: all var(--dur-base) var(--ease-out);
+  border-radius: var(--rm);
+  min-height: 48px;
+  padding: .6rem 1.5rem;
+}
+.btn-og:hover { background: var(--gold); color: #fff; transform: translateY(-2px); }
+
+.btn-dc {
+  background: var(--dk);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  transition: all var(--dur-base) var(--ease-out);
+  border-radius: var(--rm);
+  min-height: 48px;
+  padding: .65rem 1.5rem;
+}
+.btn-dc:hover { background: var(--dk3); color: #fff; transform: translateY(-2px); }
+
+.btn-gh {
+  background: transparent;
+  color: var(--fg-muted);
+  font-weight: 500;
+  border: none;
+  transition: all var(--dur-fast);
+  border-radius: var(--rs);
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem .75rem;
+}
+.btn-gh:hover { color: var(--gold); background: var(--gold-l); }
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════════════════ */
+.nav-gl {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: var(--z-sticky);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: hsl(40 20% 98% / .88);
+  border-bottom: 1px solid transparent;
+  transition: all var(--dur-slow);
+  padding: .8rem 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+}
+[data-theme="dark"] .nav-gl { background: hsl(0 0% 6% / .88); }
+.nav-gl.sc {
+  padding: .55rem 0;
+  height: var(--header-h-sc);
+  box-shadow: var(--sh-md);
+  border-bottom: 1px solid var(--border);
+}
+.nav-gl .nav-link {
+  font-weight: 500;
+  font-size: .84rem;
+  color: var(--fg-muted);
+  padding: .45rem .9rem !important;
+  border-radius: var(--rs);
+  transition: all var(--dur-fast);
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-gl .nav-link:hover { color: var(--fg); background: hsl(43 55% 54% / .08); }
+
+.nli { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nli-i {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-d));
+  border-radius: var(--rs);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: .85rem;
+  box-shadow: 0 2px 8px hsl(43 55% 54% / .3);
+}
+.nli-b { font-weight: 800; font-size: 1rem; color: var(--fg); display: block; letter-spacing: -.3px; line-height: 1; }
+.nli-s { font-size: .55rem; font-weight: 700; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; }
+
+/* Theme Toggle */
+.theme-tgl {
+  width: 48px; height: 48px;
+  border: none; background: transparent;
+  border-radius: var(--rs);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--fg-muted);
+  transition: all var(--dur-fast);
+  font-size: 1rem;
+}
+.theme-tgl:hover { color: var(--gold); background: var(--gold-l); }
+
+/* ═══════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--dk);
+}
+.hero-bg { position: absolute; inset: 0; z-index: var(--z-below); }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .25; }
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .4; will-change: transform; }
+.ho1 { width: 600px; height: 600px; background: var(--gold); top: -10%; right: -5%; animation: of1 20s ease-in-out infinite; }
+.ho2 { width: 400px; height: 400px; background: var(--amber-d); bottom: -15%; left: 10%; animation: of2 25s ease-in-out infinite; }
+.ho3 { width: 300px; height: 300px; background: var(--gold-d); top: 40%; left: 40%; animation: of3 18s ease-in-out infinite; }
+
+@keyframes of1 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(-60px,40px) scale(1.1); } 66% { transform: translate(30px,-30px) scale(.95); } }
+@keyframes of2 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(50px,-40px) scale(1.05); } 66% { transform: translate(-30px,20px) scale(1.1); } }
+@keyframes of3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px,-50px) scale(1.15); } }
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(hsl(43 55% 54% / .03) 1px, transparent 1px), linear-gradient(90deg, hsl(43 55% 54% / .03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  z-index: var(--z-base);
+}
+.hero-c { position: relative; z-index: var(--z-base); }
+.ht {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  color: #fff;
+  letter-spacing: -2px;
+}
+.hta {
+  color: var(--gold);
+  display: block;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+.hd { color: hsl(30 5% 65%); font-size: 1.05rem; line-height: 1.7; max-width: 580px; }
+.hd strong { color: hsl(30 10% 90%); font-weight: 600; }
+
+.sp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: hsl(0 0% 100% / .06);
+  border: 1px solid hsl(0 0% 100% / .08);
+  border-radius: 100px;
+  color: hsl(0 0% 83%);
+  font-size: .78rem;
+  backdrop-filter: blur(10px);
+}
+.sp .num { font-family: 'Poppins', system-ui, sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; }
+
+/* ═══════════════════════════════════════════════════════
+   CARDS — Product / Category
+   ═══════════════════════════════════════════════════════ */
+.cp {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  overflow: hidden;
+  transition: all var(--dur-slow) var(--ease-out);
+}
+.cp:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); border-color: var(--gold); }
+.cp .ci { transition: transform .6s var(--ease-out); }
+.cp:hover .ci { transform: scale(1.06); }
+
+.pc { position: relative; }
+.pc .qa {
+  position: absolute; top: 12px; right: 12px; z-index: 3;
+  display: flex; flex-direction: column; gap: 6px;
+  opacity: 0; transform: translateX(10px);
+  transition: all var(--dur-base);
+}
+.pc:hover .qa { opacity: 1; transform: translateX(0); }
+
+.qab {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  font-size: .75rem;
+  color: var(--fg-muted);
+  box-shadow: var(--sh-sm);
+}
+.qab:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+.qab.wl { background: var(--err); color: #fff; border-color: var(--err); }
+
+.pb {
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+/* Category Cards */
+.cc { position: relative; overflow: hidden; border-radius: var(--rl); cursor: pointer; transition: all var(--dur-slow); }
+.cc img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+.cc:hover img { transform: scale(1.12); }
+.cco {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, hsl(0 0% 0% / .9), hsl(0 0% 0% / .15) 60%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 1.5rem; color: #fff;
+  transition: all var(--dur-base);
+}
+.cc:hover .cco { background: linear-gradient(to top, hsl(0 0% 0% / .95), hsl(43 55% 54% / .08) 60%); }
+.cco .ccn { font-size: .68rem; color: var(--gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ═══════════════════════════════════════════════════════
+   FEATURES GRID
+   ═══════════════════════════════════════════════════════ */
+.bg2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+.bg2 .bl { grid-row: span 2; }
+@media (max-width: 768px) { .bg2 { grid-template-columns: 1fr; } .bg2 .bl { grid-row: span 1; } }
+
+.fc {
+  padding: 2rem;
+  border-radius: var(--rl);
+  border: 1px solid var(--border);
+  transition: all var(--dur-slow);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+.fc:hover { border-color: var(--gold); box-shadow: 0 0 40px hsl(43 55% 54% / .15); transform: translateY(-4px); }
+.fc .fi {
+  width: 48px; height: 48px;
+  border-radius: var(--rm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 1.25rem;
+  transition: all var(--dur-base);
+}
+.fc:hover .fi { transform: rotate(-8deg) scale(1.1); }
+
+.sn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-l), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.2rem;
+  color: var(--dk);
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px hsl(43 55% 54% / .25);
+}
+
+/* ═══════════════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════════════ */
+.tc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 2rem;
+  transition: all var(--dur-base);
+}
+.tc:hover { border-color: var(--gold); box-shadow: var(--sh-md); }
+.ts { color: var(--amber); font-size: .78rem; letter-spacing: 2px; }
+
+/* ═══════════════════════════════════════════════════════
+   FAQ ACCORDION
+   ═══════════════════════════════════════════════════════ */
+.fqi { border: 1px solid var(--border); border-radius: var(--rm); margin-bottom: 12px; overflow: hidden; transition: all var(--dur-base); }
+.fqi:hover { border-color: var(--gold); }
+.fqb {
+  width: 100%; padding: 1.25rem 1.5rem;
+  background: none; border: none; text-align: left;
+  font-weight: 600; font-size: .92rem;
+  color: var(--fg);
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  min-height: 48px;
+}
+.fqb i { transition: transform var(--dur-base); color: var(--gold); }
+.fqi.op .fqb i { transform: rotate(45deg); }
+.fqbd { max-height: 0; overflow: hidden; transition: max-height var(--dur-slow); }
+.fqi.op .fqbd { max-height: 300px; }
+.fqbi { padding: 0 1.5rem 1.25rem; color: var(--fg-muted); font-size: .88rem; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════════════
+   AD BANNERS
+   ═══════════════════════════════════════════════════════ */
+.abn { border-radius: var(--rxl); overflow: hidden; position: relative; min-height: 180px; display: flex; align-items: center; background-size: cover; background-position: center; transition: all var(--dur-base); }
+.abn:hover { box-shadow: var(--sh-lg); }
+.abo { position: absolute; inset: 0; background: linear-gradient(90deg, hsl(0 0% 4% / .92) 35%, hsl(0 0% 4% / .3) 100%); padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; color: #fff; }
+.atg { position: absolute; top: 12px; right: 12px; background: hsl(0 0% 0% / .7); color: #fff; font-size: .58rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 1px; text-transform: uppercase; z-index: 3; backdrop-filter: blur(4px); }
+
+/* ═══════════════════════════════════════════════════════
+   AUTH / MODAL CARD
+   ═══════════════════════════════════════════════════════ */
+.ac { border: none; border-radius: var(--r2xl); overflow: hidden; box-shadow: var(--sh-xl); }
+.as {
+  background: linear-gradient(160deg, var(--dk2), var(--dk));
+  padding: 2.5rem; position: relative; overflow: hidden; color: #fff;
+}
+.as::before { content: ''; position: absolute; top: -80px; right: -80px; width: 250px; height: 250px; border-radius: 50%; background: hsl(43 55% 54% / .06); }
+.as::after { content: ''; position: absolute; bottom: -60px; left: -60px; width: 180px; height: 180px; border-radius: 50%; background: hsl(43 55% 54% / .04); }
+
+.ip {
+  border: 1.5px solid var(--border);
+  border-radius: var(--rm);
+  padding: .65rem 1rem;
+  font-size: .88rem;
+  transition: all var(--dur-fast);
+  background: var(--bg-surface);
+  color: var(--fg);
+  width: 100%;
+  min-height: 48px;
+}
+.ip:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px hsl(43 55% 54% / .1); }
+.ip::placeholder { color: var(--fg-subtle); }
+
+/* Password Strength */
+.sb { height: 3px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.sf { height: 100%; border-radius: 2px; transition: all var(--dur-base); width: 0; }
+.sf.w { width: 33%; background: var(--err); }
+.sf.m { width: 66%; background: var(--wrn); }
+.sf.s { width: 100%; background: var(--ok); }
+
+/* ═══════════════════════════════════════════════════════
+   CART DRAWER
+   ═══════════════════════════════════════════════════════ */
+.cov {
+  position: fixed; inset: 0;
+  background: hsl(0 0% 0% / .4);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-overlay);
+  opacity: 0; visibility: hidden;
+  transition: all var(--dur-base);
+}
+.cov.op { opacity: 1; visibility: visible; }
+
+.cdr {
+  position: fixed; top: 0; right: -480px;
+  width: 100%; max-width: 480px; height: 100vh;
+  background: var(--bg-surface);
+  box-shadow: -8px 0 40px hsl(0 0% 0% / .1);
+  z-index: var(--z-drawer);
+  transition: right .45s var(--ease-out);
+  display: flex; flex-direction: column;
+}
+.cdr.op { right: 0; }
+
+/* ═══════════════════════════════════════════════════════
+   TOAST SYSTEM
+   ═══════════════════════════════════════════════════════ */
+.tw {
+  position: fixed; top: 90px; right: 20px;
+  z-index: var(--z-toast);
+  pointer-events: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ti {
+  background: var(--bg-surface);
+  border-radius: var(--rm);
+  padding: .85rem 1.2rem;
+  box-shadow: var(--sh-lg);
+  display: flex; align-items: center; gap: 10px;
+  min-width: 300px;
+  transform: translateX(420px); opacity: 0;
+  transition: all var(--dur-slow) var(--ease-spring);
+  pointer-events: auto;
+  border-left: 4px solid var(--gold);
+  color: var(--fg);
+}
+.ti.sh { transform: translateX(0); opacity: 1; }
+.ti.ok { border-left-color: var(--ok); }
+.ti.er { border-left-color: var(--err); }
+
+/* ═══════════════════════════════════════════════════════
+   DASHBOARD TABS & STATS
+   ═══════════════════════════════════════════════════════ */
+.dtb { border: none; background: none; color: var(--fg-subtle); padding: .7rem 1.1rem; font-weight: 600; font-size: .84rem; border-bottom: 3px solid transparent; transition: all var(--dur-fast); cursor: pointer; min-height: 48px; }
+.dtb.ac { color: var(--gold); border-bottom-color: var(--gold); }
+.dtb:hover { color: var(--gold); }
+
+.smi {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--rl);
+  padding: 1.25rem; text-align: center;
+  transition: all var(--dur-base);
+}
+.smi:hover { border-color: var(--gold); box-shadow: var(--sh-md); transform: translateY(-3px); }
+
+/* ═══════════════════════════════════════════════════════
+   AI CHATBOT — Professional Redesign
+   ═══════════════════════════════════════════════════════ */
+.cfab {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dk), var(--dk3));
+  color: #fff; border: none;
+  box-shadow: var(--sh-lg);
+  z-index: var(--z-sticky);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-base);
+}
+.cfab:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-d));
+  transform: scale(1.08);
+  box-shadow: 0 0 40px hsl(43 55% 54% / .15);
+}
+
+.cpan {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 400px; max-width: calc(100vw - 56px);
+  height: 560px; max-height: calc(100vh - 80px);
+  background: var(--bg-surface);
+  border-radius: var(--rl);
+  box-shadow: var(--sh-xl);
+  z-index: var(--z-overlay);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(.95);
+  opacity: 0; visibility: hidden;
+  transition: all var(--dur-slow) var(--ease-spring);
+  border: 1px solid var(--border);
+}
+.cpan.op { transform: translateY(0) scale(1); opacity: 1; visibility: visible; }
+
+.chd {
+  background: linear-gradient(135deg, var(--dk), var(--dk3));
+  color: #fff; padding: 16px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.chd-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-d));
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+  flex-shrink: 0;
+}
+.chd-info { flex: 1; margin-left: 12px; }
+.chd-title { font-weight: 700; font-size: .88rem; line-height: 1.2; }
+.chd-status { font-size: .68rem; color: var(--ok); display: flex; align-items: center; gap: 4px; }
+.chd-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+.chd-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: hsl(0 0% 100% / .1);
+  border: none; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background var(--dur-fast);
+  font-size: .75rem;
+}
+.chd-close:hover { background: hsl(0 0% 100% / .2); }
+
+.cbd {
+  flex: 1; padding: 16px;
+  overflow-y: auto;
+  background: var(--bg-muted);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.cbu { max-width: 82%; padding: 10px 14px; border-radius: var(--rm); font-size: .84rem; line-height: 1.5; }
+.cbu.bot {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+  color: var(--fg);
+}
+.cbu.usr {
+  background: linear-gradient(135deg, var(--gold), var(--gold-d));
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+.cbu-typing { display: flex; gap: 4px; padding: 12px 14px; align-self: flex-start; }
+.cbu-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--fg-subtle); animation: typingDot 1.4s ease-in-out infinite; }
+.cbu-typing span:nth-child(2) { animation-delay: .2s; }
+.cbu-typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes typingDot { 0%,60%,100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+
+.cft {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+.cft-input {
+  flex: 1; border: 1.5px solid var(--border);
+  border-radius: var(--rm);
+  padding: .55rem 1rem;
+  font-size: .84rem;
+  background: var(--bg-surface);
+  color: var(--fg);
+  transition: all var(--dur-fast);
+  min-height: 44px;
+}
+.cft-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px hsl(43 55% 54% / .1); }
+.cft-input::placeholder { color: var(--fg-subtle); }
+.cft-send {
+  width: 44px; height: 44px;
+  border-radius: var(--rm);
+  background: linear-gradient(135deg, var(--gold), var(--gold-d));
+  color: #fff; border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  flex-shrink: 0;
+}
+.cft-send:hover { transform: scale(1.06); box-shadow: 0 4px 12px hsl(43 55% 54% / .3); }
+
+.qch { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 10px; background: var(--bg-surface); }
+.qcb {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: .72rem; font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all var(--dur-fast);
+  min-height: 32px;
+  display: inline-flex; align-items: center;
+}
+.qcb:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+/* ═══════════════════════════════════════════════════════
+   MARQUEE / ANNOUNCEMENT BAR
+   ═══════════════════════════════════════════════════════ */
+.amb { background: var(--dk); color: #fff; padding: 9px 0; overflow: hidden; }
+.amt { display: flex; animation: ms 40s linear infinite; white-space: nowrap; }
+.amt span { padding: 0 2.5rem; font-size: .74rem; font-weight: 500; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 6px; }
+@keyframes ms { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* ═══════════════════════════════════════════════════════
+   ADS — Interstitial / Floating / Sticky
+   ═══════════════════════════════════════════════════════ */
+.astk {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--dk); color: #fff; padding: 11px 0;
+  z-index: var(--z-sticky);
+  transform: translateY(100%);
+  transition: transform var(--dur-slow);
+  box-shadow: 0 -4px 20px hsl(0 0% 0% / .15);
+}
+.astk.sh { transform: translateY(0); }
+
+.aint {
+  position: fixed; inset: 0;
+  background: hsl(0 0% 0% / .6);
+  backdrop-filter: blur(10px);
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.aint.sh { display: flex; }
+.aict {
+  background: var(--bg-surface);
+  border-radius: var(--r2xl);
+  max-width: 580px; width: 100%;
+  overflow: hidden;
+  box-shadow: var(--sh-xl);
+  transform: scale(.92); opacity: 0;
+  transition: all var(--dur-slow) var(--ease-spring);
+}
+.aint.sh .aict { transform: scale(1); opacity: 1; }
+
+.aflt {
+  position: fixed; left: 20px; bottom: 100px;
+  width: 290px;
+  background: var(--bg-surface);
+  border-radius: var(--rl);
+  box-shadow: var(--sh-lg);
+  z-index: var(--z-overlay);
+  transform: translateX(-340px);
+  transition: transform .5s var(--ease-spring);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.aflt.sh { transform: translateX(0); }
+
+/* ═══════════════════════════════════════════════════════
+   BACK TO TOP
+   ═══════════════════════════════════════════════════════ */
+.btt {
+  position: fixed; bottom: 28px; right: 96px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--gold); color: #fff; border: none;
+  box-shadow: 0 4px 16px hsl(43 55% 54% / .3);
+  z-index: var(--z-sticky);
+  opacity: 0; visibility: hidden;
+  transition: all var(--dur-base);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.btt.sh { opacity: 1; visibility: visible; }
+.btt:hover { transform: translateY(-3px); }
+
+/* ═══════════════════════════════════════════════════════
+   NOTIFICATIONS & SEARCH DROPDOWNS
+   ═══════════════════════════════════════════════════════ */
+.ndp {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  width: 340px;
+  background: var(--bg-surface);
+  border-radius: var(--rl);
+  box-shadow: var(--sh-xl);
+  border: 1px solid var(--border);
+  z-index: var(--z-overlay);
+  opacity: 0; visibility: hidden;
+  transform: translateY(-8px);
+  transition: all var(--dur-fast);
+  overflow: hidden;
+}
+.ndp.op { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.sdp {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--bg-surface);
+  border-radius: var(--rm);
+  box-shadow: var(--sh-lg);
+  border: 1px solid var(--border);
+  z-index: var(--z-overlay);
+  max-height: 300px; overflow-y: auto;
+  display: none;
+}
+.sdp.op { display: block; }
+.sdi { padding: .65rem 1rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: background .15s; }
+.sdi:hover { background: var(--bg-muted); }
+
+/* ═══════════════════════════════════════════════════════
+   LOADING / SKELETON
+   ═══════════════════════════════════════════════════════ */
+.spw {
+  position: fixed; inset: 0;
+  background: hsl(40 20% 98% / .92);
+  backdrop-filter: blur(6px);
+  z-index: var(--z-spinner);
+  display: none;
+  align-items: center; justify-content: center;
+}
+[data-theme="dark"] .spw { background: hsl(0 0% 6% / .92); }
+.spw.sh { display: flex; }
+
+.skel {
+  background: linear-gradient(90deg, var(--border) 25%, var(--border-strong) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: skelAnim 1.5s ease-in-out infinite;
+  border-radius: var(--rs);
+}
+@keyframes skelAnim { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ═══════════════════════════════════════════════════════
+   KBD BADGES (Keyboard Shortcuts)
+   ═══════════════════════════════════════════════════════ */
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: 'Poppins', monospace;
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 var(--border-strong);
+  line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH MODAL (Cmd+K)
+   ═══════════════════════════════════════════════════════ */
+.search-modal {
+  position: fixed; inset: 0;
+  background: hsl(0 0% 0% / .5);
+  backdrop-filter: blur(8px);
+  z-index: var(--z-modal);
+  display: none;
+  align-items: flex-start; justify-content: center;
+  padding-top: 15vh;
+}
+.search-modal.sh { display: flex; }
+.search-modal-box {
+  width: 100%; max-width: 600px;
+  background: var(--bg-surface);
+  border-radius: var(--rl);
+  box-shadow: var(--sh-xl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transform: scale(.95) translateY(-10px);
+  opacity: 0;
+  transition: all var(--dur-slow) var(--ease-spring);
+}
+.search-modal.sh .search-modal-box { transform: scale(1) translateY(0); opacity: 1; }
+
+/* ═══════════════════════════════════════════════════════
+   CONTAINER QUERIES (Sub-component responsive)
+   ═══════════════════════════════════════════════════════ */
+.cp { container-type: inline-size; }
+@container (max-width: 260px) {
+  .cp .pc .qa { opacity: 1; transform: translateX(0); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════ */
+@media (max-width: 992px) {
+  .ht { font-size: clamp(2.5rem, 6vw, 3.5rem); }
+  .hta { font-size: clamp(2rem, 4.5vw, 3rem); }
+  .as { display: none; }
+  .aflt { display: none; }
+}
+@media (max-width: 768px) {
+  .bg2 { grid-template-columns: 1fr; }
+  .bg2 .bl { grid-row: span 1; }
+  .cpan { width: calc(100vw - 40px); right: 20px; bottom: 20px; }
+  .cfab { bottom: 20px; right: 20px; }
+  .btt { right: 80px; bottom: 20px; }
+}
+
+/* SR Only utility */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+
+<!-- Skip Link -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Global Spinner -->
+<div class="spw" id="spinner" role="status" aria-live="polite">
+  <div class="text-center">
+    <div class="spinner-border" style="width:2.5rem;height:2.5rem;color:var(--gold)" role="status"><span class="sr-only">Loading...</span></div>
+    <p class="mt-3 fw-semibold" style="font-size:.85rem;color:var(--fg-subtle)">Processing...</p>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="tw" id="toastW" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Interstitial Ad -->
+<div class="aint" id="adI" role="dialog" aria-modal="true" aria-label="Promotional offer">
+  <div class="aict position-relative">
+    <button style="position:absolute;top:16px;right:16px;z-index:2;background:var(--bg-surface);border-radius:50%;width:32px;height:32px;border:none;cursor:pointer;box-shadow:var(--sh-sm)" onclick="clIAd()" aria-label="Close advertisement"><i class="fa-solid fa-xmark" style="font-size:.8rem"></i></button>
+    <img src="https://picsum.photos/seed/inter-v8/800/360.jpg" alt="Premium membership promotion" style="width:100%;height:220px;object-fit:cover">
+    <div style="padding:2rem">
+      <span class="atg position-static d-inline-block mb-2" style="position:relative">Sponsored</span>
+      <h4 class="fw-bold fd mb-2" style="font-size:1.2rem;color:var(--fg)">Premium Members Get 50% Off</h4>
+      <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-3">Join Imperium Gold and unlock exclusive deals across all 18 divisions.</p>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#marketplace" class="btn btn-g px-4" onclick="clIAd()">Shop Now</a>
+        <span style="font-size:.72rem;color:var(--fg-subtle)">Closes in <strong id="adTm">10</strong>s</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Ad -->
+<div class="aflt" id="adF" role="complementary" aria-label="Flash deal promotion">
+  <button style="position:absolute;top:8px;right:8px;background:hsl(0 0% 0% / .06);border:none;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:.65rem;display:flex;align-items:center;justify-content:center;z-index:2" onclick="clFAd()" aria-label="Close floating ad"><i class="fa-solid fa-xmark"></i></button>
+  <img src="https://picsum.photos/seed/flt-v8/580/230.jpg" alt="Flash deal" style="width:100%;height:110px;object-fit:cover">
+  <div style="padding:1rem">
+    <span style="font-size:.55rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--fg-subtle)">Sponsored</span>
+    <h6 class="fw-bold mb-1 mt-1" style="font-size:.88rem;color:var(--fg)">Flash Deal — Ends Tonight</h6>
+    <p style="font-size:.76rem;color:var(--fg-muted)" class="mb-2">Save up to 60% on Electronics</p>
+    <a href="#marketplace" class="btn btn-g btn-sm w-100" onclick="clFAd()">Shop Flash Deals</a>
+  </div>
+</div>
+
+<!-- Sticky Ad Bar -->
+<div class="astk" id="adS" role="complementary" aria-label="Shipping promotion">
+  <div class="container d-flex align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-3 flex-grow-1">
+      <i class="fa-solid fa-bolt" style="color:var(--gold);font-size:1rem"></i>
+      <span style="font-size:.8rem;font-weight:500"><strong style="color:var(--gold)">Limited:</strong> Free shipping over $50 — Code <strong style="color:var(--gold)">IMPERIUM50</strong></span>
+    </div>
+    <a href="#marketplace" class="btn btn-g btn-sm px-3 fw-bold flex-shrink-0">Shop Now</a>
+    <button style="background:hsl(0 0% 100% / .1);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0" onclick="clSAd()" aria-label="Dismiss promotion"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav class="navbar navbar-expand-lg nav-gl" id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a class="nli" href="#hero" aria-label="Imperium Mercantile Home">
+  <div class="nli-i"><i class="fa-solid fa-gem"></i></div>
+  <div>
+    <div class="nli-b">IMPERIUM</div>
+    <div class="nli-s">MERCANTILE</div>
+  </div>
+     </a>
+    <button class="navbar-toggler border-0 shadow-0" type="button" data-bs-toggle="collapse" data-bs-target="#navC" aria-controls="navC" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navC">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#marketplace">Marketplace</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#rules">Rules</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sell">Sell With Us</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2" id="navA"></div>
+      <!-- Theme Toggle -->
+      <button class="theme-tgl" onclick="cycleTheme()" id="themeBtn" aria-label="Toggle theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+      <!-- Notification Bell -->
+      <div class="position-relative ms-2">
+        <button class="btn btn-gh" style="position:relative" onclick="tglN()" id="nBtn" aria-expanded="false" aria-haspopup="true" aria-label="Notifications">
+          <i class="fa-solid fa-bell" style="font-size:.95rem"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background:var(--err);font-size:.55rem;display:none" id="nBdg">0</span>
+        </button>
+        <div class="ndp" id="nDrp" role="menu">
+          <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)"><h6 class="fw-bold mb-0" style="font-size:.88rem;color:var(--fg)">Notifications</h6></div>
+          <div style="max-height:280px;overflow-y:auto" id="nLst"></div>
+        </div>
+      </div>
+      <!-- Cart Button -->
+      <button class="btn btn-gh ms-1" onclick="tglCart()" style="position:relative" aria-label="Shopping cart">
+        <i class="fa-solid fa-bag-shopping" style="font-size:.95rem"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background:var(--err);font-size:.55rem;display:none" id="cBdg">0</span>
+      </button>
+      <!-- Search Shortcut Hint -->
+      <button class="btn btn-gh ms-1 d-none d-lg-inline-flex" onclick="openSearch()" aria-label="Search products (Ctrl+K)" title="Search (Ctrl+K)">
+        <i class="fa-solid fa-magnifying-glass" style="font-size:.9rem"></i>
+        <kbd class="ms-2 d-none d-xl-inline">⌘K</kbd>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero" class="hero" aria-label="Hero banner">
+  <div class="hero-bg"><img src="https://picsum.photos/seed/hero-v8/1920/1080.jpg" alt="" loading="eager"></div>
+  <div class="hero-orb ho1"></div>
+  <div class="hero-orb ho2"></div>
+  <div class="hero-orb ho3"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-c container py-5">
+    <div class="row">
+      <div class="col-lg-10">
+        <p class="eyebrow mb-4" data-aos="fade-up">Retail & Product Sales Division</p>
+        <h1 class="ht mb-2" data-aos="fade-up" data-aos-delay="100">IMPERIUM</h1>
+        <span class="hta fd d-block mb-4" data-aos="fade-up" data-aos-delay="200">MERCANTILE</span>
+        <p class="hd mb-5" data-aos="fade-up" data-aos-delay="300">18 integrated divisions — from daily essentials to digital commerce. Shop premium products, <strong>list your business</strong>, and scale with our trusted enterprise marketplace.</p>
+        <div class="d-flex flex-wrap gap-3 mb-5" data-aos="fade-up" data-aos-delay="400">
+          <a href="#marketplace" class="btn btn-g btn-lg px-5"><i class="fa-solid fa-bag-shopping me-2"></i>Explore Marketplace</a>
+          <a href="#sell" class="btn btn-og btn-lg px-5" style="border-color:hsl(0 0% 100% / .25);color:#fff" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='hsl(0 0% 100% / .25)'"><i class="fa-solid fa-building me-2"></i>Enterprise Partnerships</a>
+        </div>
+        <div class="d-flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="500">
+          <div class="sp"><span class="num" data-to="2400000" data-sf="+" data-fmt="s">0</span> Products</div>
+          <div class="sp"><span class="num">18</span> Divisions</div>
+          <div class="sp"><span class="num" data-to="12000" data-sf="+" data-fmt="s">0</span> B2B Partners</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ANNOUNCEMENT MARQUEE ═══════════════ -->
+<div class="amb" role="marquee" aria-label="Announcements">
+  <div class="amt">
+    <span><i class="fa-solid fa-bolt" style="color:var(--gold)"></i> MEGA SALE: Up to 40% off Electronics</span>
+    <span><i class="fa-solid fa-truck-fast" style="color:var(--gold)"></i> FREE SHIPPING on orders $50+</span>
+    <span><i class="fa-solid fa-gift" style="color:var(--gold)"></i> New Member Bonus: 15% off</span>
+    <span><i class="fa-solid fa-star" style="color:var(--gold)"></i> Rated #1 Marketplace 2025</span>
+    <span><i class="fa-solid fa-shield-halved" style="color:var(--gold)"></i> Buyer Protection</span>
+    <span><i class="fa-solid fa-bolt" style="color:var(--gold)"></i> MEGA SALE: Up to 40% off Electronics</span>
+    <span><i class="fa-solid fa-truck-fast" style="color:var(--gold)"></i> FREE SHIPPING on orders $50+</span>
+    <span><i class="fa-solid fa-gift" style="color:var(--gold)"></i> New Member Bonus: 15% off</span>
+    <span><i class="fa-solid fa-star" style="color:var(--gold)"></i> Rated #1 Marketplace 2025</span>
+    <span><i class="fa-solid fa-shield-halved" style="color:var(--gold)"></i> Buyer Protection</span>
+  </div>
+</div>
+
+<!-- ═══════════════ TRUST BAR ═══════════════ -->
+<div style="background:var(--dk2);padding:14px 0" role="complementary" aria-label="Trust indicators">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-6 col-md-3 mb-2 mb-md-0"><div class="d-flex align-items-center justify-content-center gap-2"><i class="fa-solid fa-shield-halved" style="color:var(--gold);font-size:1.1rem"></i><span style="color:#D4D4D4;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Secure</span></div></div>
+      <div class="col-6 col-md-3 mb-2 mb-md-0"><div class="d-flex align-items-center justify-content-center gap-2"><i class="fa-solid fa-arrow-trend-up" style="color:var(--gold);font-size:1.1rem"></i><span style="color:#D4D4D4;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Scaling</span></div></div>
+      <div class="col-6 col-md-3 mb-2 mb-md-0"><div class="d-flex align-items-center justify-content-center gap-2"><i class="fa-solid fa-headset" style="color:var(--gold);font-size:1.1rem"></i><span style="color:#D4D4D4;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Support</span></div></div>
+      <div class="col-6 col-md-3 mb-2 mb-md-0"><div class="d-flex align-items-center justify-content-center gap-2"><i class="fa-solid fa-globe" style="color:var(--gold);font-size:1.1rem"></i><span style="color:#D4D4D4;font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Global</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content Anchor -->
+<main id="main-content">
+
+<!-- ═══════════════ SPONSORED BANNER ═══════════════ -->
+<section class="py-4" data-aos="fade-up" aria-label="Promotional banner">
+  <div class="container">
+    <div class="abn" style="background-image:url('https://picsum.photos/seed/bnr-v8/1600/380.jpg')">
+      <div class="abo">
+        <span class="atg" style="position:relative;top:auto;right:auto;display:inline-block;width:fit-content">Sponsored</span>
+        <h3 class="fw-bold fd mb-2" style="font-size:1.6rem">Summer Collection — Up to 40% Off</h3>
+        <p style="font-size:.85rem;color:#A8A29E;max-width:460px" class="mb-3">Discover premium products across all categories with exclusive pricing.</p>
+        <a href="#marketplace" class="btn btn-g px-4"><i class="fa-solid fa-bag-shopping me-2"></i>Shop the Sale</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATEGORIES ═══════════════ -->
+<section id="categories" class="py-5" aria-label="Product categories">
+  <div class="container py-3">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2">Browse Categories</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">Shop By Category</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3" data-aos="fade-up">
+        <div class="cc" style="height:220px" onclick="fCat('Staples')" role="button" tabindex="0" aria-label="Browse Staples category">
+          <img src="https://picsum.photos/seed/cst-v8/400/320.jpg" alt="Staples category">
+          <div class="cco"><span class="ccn">156 products</span><h5 class="fw-bold mb-0" style="font-size:1.1rem">Staples</h5></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
+        <div class="cc" style="height:220px" onclick="fCat('Beverages')" role="button" tabindex="0" aria-label="Browse Beverages category">
+          <img src="https://picsum.photos/seed/cbv-v8/400/320.jpg" alt="Beverages category">
+          <div class="cco"><span class="ccn">98 products</span><h5 class="fw-bold mb-0" style="font-size:1.1rem">Beverages</h5></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
+        <div class="cc" style="height:220px" onclick="fCat('Electronics')" role="button" tabindex="0" aria-label="Browse Electronics category">
+          <img src="https://picsum.photos/seed/cev8/400/320.jpg" alt="Electronics category">
+          <div class="cco"><span class="ccn">234 products</span><h5 class="fw-bold mb-0" style="font-size:1.1rem">Electronics</h5></div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
+        <div class="cc" style="height:220px" onclick="fCat('Home')" role="button" tabindex="0" aria-label="Browse Home and Living category">
+          <img src="https://picsum.photos/seed/chm-v8/400/320.jpg" alt="Home & Living category">
+          <div class="cco"><span class="ccn">178 products</span><h5 class="fw-bold mb-0" style="font-size:1.1rem">Home & Living</h5></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURES / ADVANTAGE ═══════════════ -->
+<section id="features" class="py-5" style="background:var(--bg-muted)" aria-label="Platform features">
+  <div class="container py-3">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2">Why Choose Us</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">The Imperium Advantage</h2>
+    </div>
+    <div class="bg2" data-aos="fade-up">
+      <div class="fc bl" style="background:linear-gradient(160deg,var(--dk),var(--dk3));color:#fff;border-color:hsl(43 55% 54% / .15)">
+        <div class="fi" style="background:hsl(43 55% 54% / .12);color:var(--gold)"><i class="fa-solid fa-shield-halved"></i></div>
+        <h4 class="fw-bold mb-2" style="color:#fff">Bank-Grade Security</h4>
+        <p style="color:#A8A29E;font-size:.88rem;line-height:1.7">SHA-256 password hashing via Web Crypto API. Every transaction encrypted. Your data never leaves our secure infrastructure.</p>
+        <div class="d-flex gap-2 mt-3 flex-wrap">
+          <span style="font-size:.7rem;padding:4px 10px;background:hsl(43 55% 54% / .1);color:var(--gold);border-radius:100px;font-weight:600">256-bit</span>
+          <span style="font-size:.7rem;padding:4px 10px;background:hsl(43 55% 54% / .1);color:var(--gold);border-radius:100px;font-weight:600">SOC 2</span>
+        </div>
+      </div>
+      <div class="fc">
+        <div class="fi" style="background:hsl(38 100% 95%);color:hsl(36 88% 44%)"><i class="fa-solid fa-bolt"></i></div>
+        <h5 class="fw-bold mb-2">Lightning Fast</h5>
+        <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-0">Instant search, real-time inventory, sub-second page loads.</p>
+      </div>
+      <div class="fc">
+        <div class="fi" style="background:hsl(160 84% 95%);color:hsl(160 84% 39%)"><i class="fa-solid fa-circle-check"></i></div>
+        <h5 class="fw-bold mb-2">Verified Sellers</h5>
+        <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-0">Every business owner undergoes rigorous verification.</p>
+      </div>
+    </div>
+    <div class="row g-3 mt-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-md-4">
+        <div class="fc h-100">
+          <div class="fi" style="background:hsl(217 91% 95%);color:hsl(217 91% 60%)"><i class="fa-solid fa-headset"></i></div>
+          <h5 class="fw-bold mb-2">24/7 Support</h5>
+          <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-0">Round-the-clock service with dedicated account managers.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fc h-100">
+          <div class="fi" style="background:hsl(330 90% 95%);color:hsl(330 90% 50%)"><i class="fa-solid fa-chart-line"></i></div>
+          <h5 class="fw-bold mb-2">Real-Time Analytics</h5>
+          <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-0">Track sales, inventory, and insights with live dashboards.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fc h-100">
+          <div class="fi" style="background:hsl(0 86% 95%);color:hsl(0 72% 51%)"><i class="fa-solid fa-globe"></i></div>
+          <h5 class="fw-bold mb-2">Global Reach</h5>
+          <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-0">Buyers and sellers across 40+ countries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MARKETPLACE ═══════════════ -->
+<section id="marketplace" class="py-5" aria-label="Product marketplace">
+  <div class="container py-3">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2">Marketplace</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">Shop Products</h2>
+    </div>
+    <div class="row g-3 mb-4 align-items-center" data-aos="fade-up">
+      <div class="col-md-5 position-relative">
+        <div class="input-group" style="border-radius:var(--rm);overflow:hidden">
+          <span class="input-group-text" style="background:var(--bg-surface);border:1.5px solid var(--border);border-right:0"><i class="fa-solid fa-magnifying-glass" style="font-size:.85rem;color:var(--fg-subtle)"></i></span>
+          <input type="text" class="form-control" placeholder="Search products... (Ctrl+K)" id="sIn" oninput="onS()" style="border:1.5px solid var(--border);border-left:0;font-size:.88rem;padding:.6rem 1rem;border-radius:0 var(--rm) var(--rm) 0;background:var(--bg-surface);color:var(--fg)" aria-label="Search products">
+        </div>
+        <div class="sdp" id="sDrp" role="listbox"></div>
+      </div>
+      <div class="col-md-4">
+        <select class="form-select" id="cFl" onchange="rProds()" style="font-size:.88rem;border-radius:var(--rm);border:1.5px solid var(--border);padding:.6rem 1rem;background:var(--bg-surface);color:var(--fg)" aria-label="Filter by category">
+          <option value="">All Categories</option>
+          <option value="Staples">Staples</option>
+          <option value="Beverages">Beverages</option>
+          <option value="Frozen">Frozen</option>
+          <option value="Toys">Toys</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Home">Home & Living</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" id="sFl" onchange="rProds()" style="font-size:.88rem;border-radius:var(--rm);border:1.5px solid var(--border);padding:.6rem 1rem;background:var(--bg-surface);color:var(--fg)" aria-label="Sort products">
+          <option value="default">Sort: Default</option>
+          <option value="pl">Price: Low → High</option>
+          <option value="ph">Price: High → Low</option>
+          <option value="nm">Name: A → Z</option>
+          <option value="rt">Rating: Best</option>
+        </select>
+      </div>
+    </div>
+    <!-- Product Grid / Skeleton Loader -->
+    <div class="row g-4" id="pG" data-aos="fade-up"></div>
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-5" style="display:none">
+      <i class="fa-solid fa-box-open" style="font-size:3rem;color:var(--fg-subtle);margin-bottom:1rem;display:block"></i>
+      <h5 class="fw-bold mb-2" style="color:var(--fg-muted)">No products found</h5>
+      <p style="font-size:.88rem;color:var(--fg-subtle)">Try adjusting your search or filter criteria.</p>
+      <button class="btn btn-og mt-3" onclick="resetFilters()">Clear Filters</button>
+    </div>
+  </div>
+</section>
+<!-- ═══════════════ MID-PAGE BANNER ═══════════════ -->
+<section class="py-4" data-aos="fade-up" aria-label="Seller promotion">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-8">
+        <div class="abn" style="background-image:url('https://picsum.photos/seed/mid-v8/1200/380.jpg')">
+          <div class="abo">
+            <span class="atg" style="position:relative;top:auto;right:auto;display:inline-block;width:fit-content">Sponsored</span>
+            <h3 class="fw-bold fd mb-2" style="font-size:1.4rem">Scale Your Business on Imperium</h3>
+            <p style="font-size:.82rem;color:#A8A29E;max-width:380px" class="mb-3">Zero listing fees for your first 100 products.</p>
+            <a href="#sell" class="btn btn-g px-4"><i class="fa-solid fa-store me-2"></i>Start Selling</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:all .3s" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span class="atg">Sponsored</span>
+          <img src="https://picsum.photos/seed/sb-v8/600/380.jpg" alt="Weekend Flash Sale" style="width:100%;height:180px;object-fit:cover">
+          <div style="padding:1.25rem">
+            <h5 class="fw-bold mb-1" style="font-size:.95rem;color:var(--fg)">Weekend Flash Sale</h5>
+            <p style="font-size:.8rem;color:var(--fg-muted)" class="mb-3">Save 30% on Frozen products.</p>
+            <a href="#marketplace" class="btn btn-dc btn-sm w-100" onclick="fCat('Frozen')">Shop Frozen <i class="fa-solid fa-arrow-right ms-1"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<section class="py-5" style="background:var(--bg-muted)" aria-label="How it works">
+  <div class="container py-3">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2">Simple Process</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">How It Works</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="d-flex gap-4">
+          <div class="sn">1</div>
+          <div><h5 class="fw-bold mb-2">Create Account</h5><p style="font-size:.85rem;color:var(--fg-muted)">Sign up as customer or business in 60 seconds.</p></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="d-flex gap-4">
+          <div class="sn">2</div>
+          <div><h5 class="fw-bold mb-2">Browse & Shop</h5><p style="font-size:.85rem;color:var(--fg-muted)">Explore 18 divisions and find premium products.</p></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="d-flex gap-4">
+          <div class="sn">3</div>
+          <div><h5 class="fw-bold mb-2">Checkout Securely</h5><p style="font-size:.85rem;color:var(--fg-muted)">Encrypted payments and instant tracking.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS COUNTER ═══════════════ -->
+<section class="py-5" style="background:var(--dk)" aria-label="Platform statistics">
+  <div class="container py-4">
+    <div class="row text-center g-4" data-aos="fade-up">
+      <div class="col-6 col-md-3">
+        <div class="fd fw-bold" style="font-size:clamp(2rem,4vw,3.2rem);color:var(--gold)" data-to="2400000" data-sf="+" data-fmt="s">0</div>
+        <div style="font-size:.7rem;color:#78716C;text-transform:uppercase;letter-spacing:2px;margin-top:6px">Products Listed</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="fd fw-bold" style="font-size:clamp(2rem,4vw,3.2rem);color:var(--gold)" data-to="12000" data-sf="+" data-fmt="s">0</div>
+        <div style="font-size:.7rem;color:#78716C;text-transform:uppercase;letter-spacing:2px;margin-top:6px">B2B Partners</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="fd fw-bold" style="font-size:clamp(2rem,4vw,3.2rem);color:var(--gold)" data-to="40" data-sf="+" data-fmt="">0</div>
+        <div style="font-size:.7rem;color:#78716C;text-transform:uppercase;letter-spacing:2px;margin-top:6px">Countries</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="fd fw-bold" style="font-size:clamp(2rem,4vw,3.2rem);color:var(--gold)" data-to="99" data-sf="%" data-fmt="">0</div>
+        <div style="font-size:.7rem;color:#78716C;text-transform:uppercase;letter-spacing:2px;margin-top:6px">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="py-5" aria-label="Partner testimonials">
+  <div class="container py-3">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2">Trusted Worldwide</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">What Partners Say</h2>
+    </div>
+    <div class="row g-4" data-aos="fade-up">
+      <div class="col-md-4">
+        <div class="tc h-100">
+          <div class="ts mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="mb-3" style="font-size:.88rem;line-height:1.7;color:var(--fg-muted)">"Imperium transformed our distribution. We reached 3x more customers in the first month."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://picsum.photos/seed/av1v8/80/80.jpg" alt="Sarah Chen" style="width:42px;height:42px;border-radius:50%;object-fit:cover">
+            <div><div class="fw-bold" style="font-size:.85rem;color:var(--fg)">Sarah Chen</div><div style="font-size:.72rem;color:var(--fg-subtle)">CEO, FreshHarbor</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="tc h-100">
+          <div class="ts mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="mb-3" style="font-size:.88rem;line-height:1.7;color:var(--fg-muted)">"Our store rating went from 3.8 to 4.9 after joining Imperium's trusted network."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://picsum.photos/seed/av2v8/80/80.jpg" alt="Marcus Webb" style="width:42px;height:42px;border-radius:50%;object-fit:cover">
+            <div><div class="fw-bold" style="font-size:.85rem;color:var(--fg)">Marcus Webb</div><div style="font-size:.72rem;color:var(--fg-subtle)">Founder, TechDirect</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="tc h-100">
+          <div class="ts mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+          <p class="mb-3" style="font-size:.88rem;line-height:1.7;color:var(--fg-muted)">"Buyer protection and secure checkout give me peace of mind. Quality is consistently excellent."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://picsum.photos/seed/av3v8/80/80.jpg" alt="Priya Sharma" style="width:42px;height:42px;border-radius:50%;object-fit:cover">
+            <div><div class="fw-bold" style="font-size:.85rem;color:var(--fg)">Priya Sharma</div><div style="font-size:.72rem;color:var(--fg-subtle)">Verified Buyer</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ RULES / ROLES / SECURITY ═══════════════ -->
+<section id="rules" class="py-5" style="background:var(--bg-muted)" aria-label="Platform rules and roles">
+  <div class="container py-3">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2" style="color:var(--err)">Platform Governance</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">Rules, Roles & Security</h2>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="cp h-100 p-4">
+          <div class="d-flex align-items-center justify-content-center mb-3" style="width:52px;height:52px;border-radius:var(--rm);background:hsl(217 91% 95%);color:hsl(217 91% 60%)"><i class="fa-solid fa-bag-shopping" style="font-size:1.2rem"></i></div>
+          <h4 class="fw-bold mb-2">Customer</h4>
+          <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-3">Browse, purchase, track orders, and leave reviews.</p>
+          <button onclick="oAuth('signup','customer')" class="btn btn-og w-100 fw-bold">Join as Customer</button>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="cp h-100 p-4">
+          <div class="d-flex align-items-center justify-content-center mb-3" style="width:52px;height:52px;border-radius:var(--rm);background:hsl(38 100% 95%);color:hsl(36 88% 44%)"><i class="fa-solid fa-store" style="font-size:1.2rem"></i></div>
+          <h4 class="fw-bold mb-2">Business Owner</h4>
+          <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-3">List products, manage inventory, track analytics.</p>
+          <button onclick="oAuth('signup','business')" class="btn btn-og w-100 fw-bold">Become a Seller</button>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="160">
+        <div class="h-100 p-4" style="border:2px solid hsl(0 91% 71% / .25);border-radius:var(--rl);background:var(--bg-surface);transition:all .3s">
+          <div class="d-flex align-items-center justify-content-center mb-3" style="width:52px;height:52px;border-radius:var(--rm);background:hsl(0 86% 95%);color:hsl(0 72% 51%)"><i class="fa-solid fa-shield-halved" style="font-size:1.2rem"></i></div>
+          <h4 class="fw-bold mb-2">Admin (Owner)</h4>
+          <p style="font-size:.85rem;color:var(--fg-muted)" class="mb-3">Full access: ban products, manage users, oversight.</p>
+          <div style="background:hsl(0 86% 95%);border-radius:var(--rx);padding:8px;text-align:center;font-size:.78rem;color:hsl(0 72% 51%);font-weight:600"><i class="fa-solid fa-lock me-1"></i>Restricted</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--dk);border-radius:var(--rl);padding:1.5rem 2rem;display:flex;align-items:center;gap:1.25rem" data-aos="zoom-in">
+      <div style="width:52px;height:52px;border-radius:var(--rm);background:linear-gradient(135deg,var(--gold),var(--gold-d));display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-lock" style="color:#fff;font-size:1.1rem"></i></div>
+      <div><h5 class="fw-bold mb-1" style="color:#fff;font-size:1rem">SHA-256 Password Encryption</h5><p class="mb-0" style="font-size:.85rem;color:#A8A29E">All passwords hashed via Web Crypto API. No plaintext ever stored.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SELL WITH US ═══════════════ -->
+<section id="sell" class="py-5" aria-label="Sell on Imperium">
+  <div class="container py-3">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img src="https://picsum.photos/seed/sell-v8/800/580.jpg" alt="Sell on Imperium" class="img-fluid" style="border-radius:var(--rxl);box-shadow:var(--sh-lg)">
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <p class="eyebrow mb-2">Partner Program</p>
+        <h2 class="fw-bold fd mb-3" style="font-size:clamp(1.8rem,4vw,2.6rem)">Sell On Imperium</h2>
+        <p style="font-size:.9rem;color:var(--fg-muted)" class="mb-4">Reach thousands across 18 divisions. Zero fees for first 100 products.</p>
+        <div class="row g-3 mb-4">
+          <div class="col-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check" style="color:var(--ok);font-size:.9rem"></i><span style="font-size:.85rem">Free listings</span></div></div>
+          <div class="col-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check" style="color:var(--ok);font-size:.9rem"></i><span style="font-size:.85rem">Analytics</span></div></div>
+          <div class="col-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check" style="color:var(--ok);font-size:.9rem"></i><span style="font-size:.85rem">Secure payouts</span></div></div>
+          <div class="col-6"><div class="d-flex align-items-center gap-2"><i class="fa-solid fa-circle-check" style="color:var(--ok);font-size:.9rem"></i><span style="font-size:.85rem">24/7 support</span></div></div>
+        </div>
+        <button onclick="oAuth('signup','business')" class="btn btn-g btn-lg px-5"><i class="fa-solid fa-store me-2"></i>Create Business Account</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="py-5" style="background:var(--bg-muted)" aria-label="Frequently asked questions">
+  <div class="container py-3" style="max-width:800px">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <p class="eyebrow mb-2">Got Questions?</p>
+      <h2 class="fw-bold fd" style="font-size:clamp(1.8rem,4vw,2.8rem)">Frequently Asked</h2>
+    </div>
+    <div data-aos="fade-up">
+      <div class="fqi"><button class="fqb" onclick="tFaq(this)" aria-expanded="false">How do I start selling? <i class="fa-solid fa-plus"></i></button><div class="fqbd"><div class="fqbi">Create a Business account, complete verification, and list your first product — all in under 5 minutes. Zero fees for your first 100 products.</div></div></div>
+      <div class="fqi"><button class="fqb" onclick="tFaq(this)" aria-expanded="false">What payment methods are accepted? <i class="fa-solid fa-plus"></i></button><div class="fqbd"><div class="fqbi">We accept all major credit cards, PayPal, Apple Pay, Google Pay, and bank transfers. All encrypted with 256-bit SSL.</div></div></div>
+      <div class="fqi"><button class="fqb" onclick="tFaq(this)" aria-expanded="false">How does buyer protection work? <i class="fa-solid fa-plus"></i></button><div class="fqbd"><div class="fqbi">Every purchase is covered. If your item doesn't match or doesn't arrive, we refund in full.</div></div></div>
+      <div class="fqi"><button class="fqb" onclick="tFaq(this)" aria-expanded="false">Can I track my orders? <i class="fa-solid fa-plus"></i></button><div class="fqbd"><div class="fqbi">Yes! All orders include real-time tracking. Check status from your Customer Dashboard anytime.</div></div></div>
+      <div class="fqi"><button class="fqb" onclick="tFaq(this)" aria-expanded="false">What's the return policy? <i class="fa-solid fa-plus"></i></button><div class="fqbd"><div class="fqbi">30-day no-questions-asked returns. Initiate from your dashboard and we handle the rest.</div></div></div>
+    </div>
+  </div>
+</section>
+
+</main><!-- end #main-content -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer style="background:var(--dk);color:#fff;padding:3.5rem 0 1.5rem" role="contentinfo">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-d));border-radius:var(--rs);display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-gem" style="color:#fff;font-size:.85rem"></i></div>
+          <div><span class="fw-bold d-block" style="font-size:.95rem">IMPERIUM</span><span style="font-size:.5rem;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase">MERCANTILE</span></div>
+        </div>
+        <p style="font-size:.84rem;color:#78716C;max-width:300px">18 divisions. One marketplace. The premier retail platform.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" style="color:#78716C;font-size:1rem" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" style="color:#78716C;font-size:1rem" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" style="color:#78716C;font-size:1rem" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2">
+        <h6 style="font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lt4);margin-bottom:1rem">Company</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#" style="font-size:.84rem;color:#78716C;text-decoration:none" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'">About</a></li>
+          <li class="mb-2"><a href="#" style="font-size:.84rem;color:#78716C;text-decoration:none" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'">Careers</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <h6 style="font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lt4);margin-bottom:1rem">Sellers</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#sell" style="font-size:.84rem;color:#78716C;text-decoration:none" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'">Partner Program</a></li>
+          <li class="mb-2"><a href="#" style="font-size:.84rem;color:#78716C;text-decoration:none" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='#78716C'">API Docs</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 style="font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lt4);margin-bottom:1rem">Newsletter</h6>
+        <p style="font-size:.84rem;color:#78716C;margin-bottom:.75rem">Get the latest deals and updates.</p>
+        <div class="d-flex gap-2">
+          <input type="email" class="ip" placeholder="Your email" style="flex:1;background:var(--dk3);border-color:var(--dk4);color:#fff" aria-label="Newsletter email">
+          <button class="btn btn-g" onclick="showT('Subscribed!','ok')" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <hr style="border-color:var(--dk4)">
+    <p class="text-center mb-0" style="font-size:.72rem;color:#57534E">&copy; 2025 Imperium Mercantile. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ═══════════════ BACK TO TOP ═══════════════ -->
+<button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" id="btt" aria-label="Back to top"><i class="fa-solid fa-chevron-up" style="font-size:.85rem"></i></button>
+
+<!-- ═══════════════ CART OVERLAY + DRAWER ═══════════════ -->
+<div class="cov" id="cOvl" onclick="tglCart()" aria-hidden="true"></div>
+<div class="cdr" id="cDr" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+    <h5 class="fw-bold mb-0" style="font-size:1rem;color:var(--fg)"><i class="fa-solid fa-bag-shopping me-2" style="color:var(--gold)"></i>Your Cart</h5>
+    <button onclick="tglCart()" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;font-size:1.1rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--rs);transition:all .15s" onmouseover="this.style.background='var(--bg-muted)'" onmouseout="this.style.background='none'" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:1rem 1.5rem" id="cItems">
+    <div id="cEmpty" class="text-center py-5">
+      <i class="fa-solid fa-bag-shopping" style="font-size:2.5rem;color:var(--fg-subtle);display:block;margin-bottom:1rem"></i>
+      <p style="font-size:.88rem;color:var(--fg-muted)">Your cart is empty</p>
+      <a href="#marketplace" class="btn btn-og btn-sm mt-2" onclick="tglCart()">Browse Products</a>
+    </div>
+  </div>
+  <div style="padding:1.25rem 1.5rem;border-top:1px solid var(--border);background:var(--bg-surface);flex-shrink:0" id="cFoot">
+    <div class="d-flex justify-content-between mb-2"><span style="font-size:.84rem;color:var(--fg-muted)">Subtotal</span><span class="fw-bold" style="font-size:.92rem;color:var(--fg)" id="cSub">$0.00</span></div>
+    <div class="d-flex justify-content-between mb-3"><span style="font-size:.84rem;color:var(--fg-muted)">Shipping</span><span style="font-size:.84rem;color:var(--ok)" id="cShp">Free</span></div>
+    <button class="btn btn-g w-100" onclick="checkout()">Proceed to Checkout <i class="fa-solid fa-arrow-right ms-1"></i></button>
+  </div>
+</div>
+
+<!-- ═══════════════ SEARCH MODAL (Cmd+K) ═══════════════ -->
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search products">
+  <div class="search-modal-box">
+    <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--fg-subtle)"></i>
+      <input type="text" id="searchModalInput" placeholder="Search products, categories, brands..." style="flex:1;border:none;background:none;font-size:.95rem;color:var(--fg);outline:none;font-family:'Poppins',sans-serif" oninput="onSearchModal()" aria-label="Search query">
+      <kbd>ESC</kbd>
+    </div>
+    <div style="max-height:340px;overflow-y:auto;padding:.5rem" id="searchModalResults"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ AI CHATBOT ═══════════════ -->
+<button class="cfab" id="cFab" onclick="tglChat()" aria-label="Open AI assistant" aria-expanded="false">
+  <i class="fa-solid fa-headset" style="font-size:1.15rem"></i>
+</button>
+<div class="cpan" id="cPan" role="dialog" aria-modal="true" aria-label="AI Assistant">
+  <div class="chd">
+    <div class="d-flex align-items-center">
+      <div class="chd-avatar"><i class="fa-solid fa-robot"></i></div>
+      <div class="chd-info">
+        <div class="chd-title">Imperium Assistant</div>
+        <div class="chd-status">Online</div>
+      </div>
+    </div>
+    <button class="chd-close" onclick="tglChat()" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cbd" id="cBd" aria-live="polite">
+    <div class="cbu bot">Welcome to Imperium Mercantile! I can help you find products, answer questions about selling, or assist with orders. How can I help you today?</div>
+  </div>
+  <div class="qch" id="qChips">
+    <button class="qcb" onclick="sendQ('What are the top sellers?')">Top Sellers</button>
+    <button class="qcb" onclick="sendQ('How do I start selling?')">Start Selling</button>
+    <button class="qcb" onclick="sendQ('Return policy?')">Returns</button>
+    <button class="qcb" onclick="sendQ('Shipping info')">Shipping</button>
+    <button class="qcb" onclick="sendQ('Buyer protection?')">Protection</button>
+  </div>
+  <div class="cft">
+    <div class="d-flex gap-2">
+      <input type="text" class="cft-input" id="cIn" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()" aria-label="Chat message">
+      <button class="cft-send" onclick="sendMsg()" aria-label="Send message"><i class="fa-solid fa-paper-plane" style="font-size:.8rem"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ AUTH MODAL ═══════════════ -->
+<div class="aint" id="authM" role="dialog" aria-modal="true" aria-label="Authentication">
+  <div class="aict" style="max-width:480px">
+    <button style="position:absolute;top:16px;right:16px;z-index:2;background:var(--bg-surface);border-radius:50%;width:32px;height:32px;border:none;cursor:pointer;box-shadow:var(--sh-sm)" onclick="clAuth()" aria-label="Close authentication"><i class="fa-solid fa-xmark" style="font-size:.8rem;color:var(--fg)"></i></button>
+    <!-- Auth Side -->
+    <div class="as" id="authSide">
+      <h4 class="fw-bold fd mb-2" id="authTitle">Create Account</h4>
+      <p style="font-size:.82rem;color:#A8A29E" id="authSub">Join the Imperium marketplace</p>
+    </div>
+    <!-- Auth Form -->
+    <div style="padding:2rem" id="authForm">
+      <!-- Name (signup only) -->
+      <div class="mb-3 d-none" id="authNameG">
+        <label style="font-size:.78rem;font-weight:600;color:var(--fg);margin-bottom:6px;display:block">Full Name</label>
+        <input type="text" class="ip" id="authName" placeholder="John Doe" autocomplete="name">
+      </div>
+      <!-- Email -->
+      <div class="mb-3">
+        <label style="font-size:.78rem;font-weight:600;color:var(--fg);margin-bottom:6px;display:block">Email</label>
+        <input type="email" class="ip" id="authEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <!-- Password -->
+      <div class="mb-3">
+        <label style="font-size:.78rem;font-weight:600;color:var(--fg);margin-bottom:6px;display:block">Password</label>
+        <input type="password" class="ip" id="authPass" placeholder="Min. 8 characters" oninput="chkPw()" autocomplete="current-password">
+        <div class="sb mt-2"><div class="sf" id="pwBar"></div></div>
+        <div style="font-size:.68rem;color:var(--fg-subtle);margin-top:4px" id="pwTxt"></div>
+      </div>
+      <!-- Role (signup only) -->
+      <div class="mb-3 d-none" id="authRoleG">
+        <label style="font-size:.78rem;font-weight:600;color:var(--fg);margin-bottom:6px;display:block">Account Type</label>
+        <select class="ip" id="authRole"><option value="customer">Customer</option><option value="business">Business Owner</option></select>
+      </div>
+      <!-- Submit -->
+      <button class="btn btn-g w-100 mb-3" id="authBtn" onclick="doAuth()">Create Account</button>
+      <!-- Toggle -->
+      <p class="text-center mb-0" style="font-size:.82rem;color:var(--fg-muted)">
+        <span id="authToggleTxt">Already have an account?</span>
+        <a href="#" style="color:var(--gold);font-weight:600;text-decoration:none" onclick="event.preventDefault();tglAuthMode()" id="authToggleLink">Sign In</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════
+   PRODUCT DATA
+   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   SHOPEE / LAZADA AFFILIATE CONFIG
+   ─────────────────────────────────────────────────────────
+   1. Join Shopee Affiliate Program: https://affiliate.shopee.ph
+      Join Lazada Affiliates (LazAffiliates): via Involve Asia
+      or Lazada's own affiliate portal.
+   2. Once approved, each platform gives you a LINK GENERATOR
+      tool in your affiliate dashboard. Search for the product
+      you want to sell, and it gives you a ready-made tracking
+      link (this is NOT the plain product URL — it has your
+      affiliate ID baked in, so paste it exactly as given).
+   3. For each product below, paste that generated link into
+      "affiliateLink", set "platform" to "shopee" or "lazada",
+      and set "img" to the real product photo (right-click the
+      image on the product page → "Copy image address").
+   Until you do step 3, these are PLACEHOLDER links and won't
+   earn you anything.
+   ═══════════════════════════════════════════════════════ */
+const PRODUCTS = [
+  {id:1,name:"Organic Basmati Rice",cat:"Staples",price:12.99,rating:4.8,reviews:234,img:"https://picsum.photos/seed/p1v8/400/400.jpg",badge:"Best Seller",badgeC:"#D97706",platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_1"},
+  {id:2,name:"Premium Cold Brew Coffee",cat:"Beverages",price:8.49,rating:4.6,reviews:189,img:"https://picsum.photos/seed/p2v8/400/400.jpg",badge:null,platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_2"},
+  {id:3,name:"Frozen Wild Salmon Fillet",cat:"Frozen",price:18.99,rating:4.9,reviews:312,img:"https://picsum.photos/seed/p3v8/400/400.jpg",badge:"Top Rated",badgeC:"#059669",platform:"lazada",affiliateLink:"REPLACE_WITH_LAZADA_LINK_3"},
+  {id:4,name:"Kids STEM Building Set",cat:"Toys",price:34.99,rating:4.7,reviews:156,img:"https://picsum.photos/seed/p4v8/400/400.jpg",badge:null,platform:"lazada",affiliateLink:"REPLACE_WITH_LAZADA_LINK_4"},
+  {id:5,name:"Wireless Noise-Cancel Earbuds",cat:"Electronics",price:79.99,rating:4.5,reviews:890,img:"https://picsum.photos/seed/p5v8/400/400.jpg",badge:"Hot",badgeC:"#DC2626",platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_5"},
+  {id:6,name:"Handwoven Cotton Throw",cat:"Home",price:45.99,rating:4.8,reviews:67,img:"https://picsum.photos/seed/p6v8/400/400.jpg",badge:null,platform:"lazada",affiliateLink:"REPLACE_WITH_LAZADA_LINK_6"},
+  {id:7,name:"Extra Virgin Olive Oil",cat:"Staples",price:15.49,rating:4.7,reviews:423,img:"https://picsum.photos/seed/p7v8/400/400.jpg",badge:null,platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_7"},
+  {id:8,name:"Sparkling Mineral Water 12-Pack",cat:"Beverages",price:6.99,rating:4.3,reviews:567,img:"https://picsum.photos/seed/p8v8/400/400.jpg",badge:null,platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_8"},
+  {id:9,name:"Smart LED Desk Lamp",cat:"Electronics",price:49.99,rating:4.6,reviews:234,img:"https://picsum.photos/seed/p9v8/400/400.jpg",badge:"New",badgeC:"#3B82F6",platform:"lazada",affiliateLink:"REPLACE_WITH_LAZADA_LINK_9"},
+  {id:10,name:"Organic Frozen Berries Mix",cat:"Frozen",price:9.99,rating:4.4,reviews:178,img:"https://picsum.photos/seed/p10v8/400/400.jpg",badge:null,platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_10"},
+  {id:11,name:"Ceramic Scented Candle Set",cat:"Home",price:22.99,rating:4.5,reviews:89,img:"https://picsum.photos/seed/p11v8/400/400.jpg",badge:null,platform:"lazada",affiliateLink:"REPLACE_WITH_LAZADA_LINK_11"},
+  {id:12,name:"Remote Control Drone",cat:"Toys",price:89.99,rating:4.2,reviews:345,img:"https://picsum.photos/seed/p12v8/400/400.jpg",badge:"Hot",badgeC:"#DC2626",platform:"shopee",affiliateLink:"REPLACE_WITH_SHOPEE_LINK_12"}
+];
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════ */
+let cart = [];
+let wishlist = [];
+let user = null;
+let authMode = 'signup';
+let authRole = 'customer';
+let chatOpen = false;
+let notifications = [
+  {id:1,icon:"fa-solid fa-gift",text:"Welcome bonus: 15% off your first order",time:"Just now",read:false},
+  {id:2,icon:"fa-solid fa-truck-fast",text:"Free shipping on orders over $50",time:"2m ago",read:false},
+  {id:3,icon:"fa-solid fa-star",text:"Rate your recent purchase for rewards",time:"1h ago",read:true}
+];
+
+/* ═══════════════════════════════════════════════════════
+   THEME ENGINE
+   ═══════════════════════════════════════════════════════ */
+const themeKeys = ['light','dark','system'];
+function getSystemTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyTheme(preference) {
+  const effective = preference === 'system' ? getSystemTheme() : preference;
+  document.documentElement.setAttribute('data-theme', effective);
+  localStorage.setItem('im-theme-pref', preference);
+  updateThemeIcon(preference);
+}
+function updateThemeIcon(pref) {
+  const btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  const icons = {light:'fa-solid fa-sun', dark:'fa-solid fa-moon', system:'fa-solid fa-circle-half-stroke'};
+  btn.innerHTML = '<i class="' + icons[pref] + '"></i>';
+  btn.setAttribute('aria-label', 'Current theme: ' + pref + '. Click to change.');
+}
+function cycleTheme() {
+  const current = localStorage.getItem('im-theme-pref') || 'light';
+  const idx = themeKeys.indexOf(current);
+  const next = themeKeys[(idx + 1) % themeKeys.length];
+  applyTheme(next);
+  showT('Theme: ' + next.charAt(0).toUpperCase() + next.slice(1), 'ok');
+}
+// Init theme
+(function() {
+  const saved = localStorage.getItem('im-theme-pref') || 'light';
+  applyTheme(saved);
+})();
+// Listen for system changes
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+  const pref = localStorage.getItem('im-theme-pref') || 'light';
+  if (pref === 'system') applyTheme('system');
+});
+
+/* ═══════════════════════════════════════════════════════
+   TOAST SYSTEM
+   ═══════════════════════════════════════════════════════ */
+function showT(msg, type) {
+  type = type || 'ok';
+  var w = document.getElementById('toastW');
+  var t = document.createElement('div');
+  t.className = 'ti ' + type;
+  var icons = {ok:'fa-solid fa-circle-check',er:'fa-solid fa-circle-xmark',inf:'fa-solid fa-circle-info',wrn:'fa-solid fa-triangle-exclamation'};
+  var colors = {ok:'var(--ok)',er:'var(--err)',inf:'var(--inf)',wrn:'var(--wrn)'};
+  t.innerHTML = '<i class="' + (icons[type]||icons.ok) + '" style="color:' + (colors[type]||colors.ok) + ';font-size:1rem;flex-shrink:0"></i><span style="font-size:.84rem;font-weight:500;flex:1">' + msg + '</span><button onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--fg-subtle);cursor:pointer;font-size:.75rem;padding:4px;flex-shrink:0" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>';
+  w.appendChild(t);
+  requestAnimationFrame(function() { requestAnimationFrame(function() { t.classList.add('sh'); }); });
+  setTimeout(function() {
+    t.classList.remove('sh');
+    setTimeout(function() { if (t.parentElement) t.remove(); }, 400);
+  }, 3500);
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAV SCROLL + BACK TO TOP
+   ═══════════════════════════════════════════════════════ */
+var navEl = document.getElementById('mainNav');
+var bttEl = document.getElementById('btt');
+window.addEventListener('scroll', function() {
+  var sy = window.scrollY;
+  if (sy > 60) navEl.classList.add('sc');
+  else navEl.classList.remove('sc');
+  if (sy > 500) bttEl.classList.add('sh');
+  else bttEl.classList.remove('sh');
+}, {passive: true});
+
+/* ═══════════════════════════════════════════════════════
+   PRODUCT RENDERING
+   ═══════════════════════════════════════════════════════ */
+function renderSkeletons() {
+  var g = document.getElementById('pG');
+  var html = '';
+  for (var i = 0; i < 6; i++) {
+    html += '<div class="col-6 col-lg-3"><div class="cp"><div class="skel" style="height:200px;border-radius:var(--rl) var(--rl) 0 0"></div><div style="padding:1.25rem"><div class="skel" style="height:14px;width:60%;margin-bottom:10px"></div><div class="skel" style="height:12px;width:40%;margin-bottom:16px"></div><div class="skel" style="height:18px;width:30%"></div></div></div></div>';
+  }
+  g.innerHTML = html;
+}
+
+function rProds() {
+  var g = document.getElementById('pG');
+  var es = document.getElementById('emptyState');
+  var cat = document.getElementById('cFl').value;
+  var sort = document.getElementById('sFl').value;
+  var search = document.getElementById('sIn').value.toLowerCase().trim();
+
+  var filtered = PRODUCTS.filter(function(p) {
+    if (cat && p.cat !== cat) return false;
+    if (search && p.name.toLowerCase().indexOf(search) === -1 && p.cat.toLowerCase().indexOf(search) === -1) return false;
+    return true;
+  });
+
+  if (sort === 'pl') filtered.sort(function(a,b) { return a.price - b.price; });
+  else if (sort === 'ph') filtered.sort(function(a,b) { return b.price - a.price; });
+  else if (sort === 'nm') filtered.sort(function(a,b) { return a.name.localeCompare(b.name); });
+  else if (sort === 'rt') filtered.sort(function(a,b) { return b.rating - a.rating; });
+
+  if (filtered.length === 0) {
+    g.innerHTML = '';
+    es.style.display = 'block';
+    return;
+  }
+  es.style.display = 'none';
+
+  var html = '';
+  filtered.forEach(function(p) {
+    var isWl = wishlist.indexOf(p.id) > -1;
+    var stars = '';
+    for (var s = 1; s <= 5; s++) {
+      if (s <= Math.floor(p.rating)) stars += '<i class="fa-solid fa-star"></i>';
+      else if (s - p.rating < 1) stars += '<i class="fa-solid fa-star-half-stroke"></i>';
+      else stars += '<i class="fa-regular fa-star"></i>';
+    }
+    html += '<div class="col-6 col-lg-3"><div class="cp" data-pid="' + p.id + '">';
+    html += '<div class="pc">';
+    html += '<img class="ci" src="' + p.img + '" alt="' + p.name + '" style="width:100%;height:220px;object-fit:cover" loading="lazy">';
+    html += '<div class="qa">';
+    html += '<button class="qab' + (isWl ? ' wl' : '') + '" onclick="event.stopPropagation();tglWl(' + p.id + ')" aria-label="' + (isWl ? 'Remove from' : 'Add to') + ' wishlist"><i class="fa-' + (isWl ? 'solid' : 'regular') + ' fa-heart"></i></button>';
+    html += '<button class="qab" onclick="event.stopPropagation();addToCart(' + p.id + ')" aria-label="Add to cart"><i class="fa-solid fa-bag-shopping"></i></button>';
+    html += '</div>';
+    if (p.badge) html += '<div class="pb" style="background:' + p.badgeC + ';color:#fff">' + p.badge + '</div>';
+    var platC = p.platform === 'lazada' ? '#0F146D' : '#EE4D2D';
+    html += '<div class="pb" style="left:auto;right:10px;background:' + platC + ';color:#fff;text-transform:capitalize">' + (p.platform || '') + '</div>';
+    html += '</div>';
+    html += '<div style="padding:1.15rem 1.25rem">';
+    html += '<div style="font-size:.68rem;color:var(--fg-subtle);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">' + p.cat + '</div>';
+    html += '<h6 class="fw-bold mb-1" style="font-size:.88rem;color:var(--fg);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + p.name + '</h6>';
+    html += '<div style="color:var(--amber);font-size:.72rem;margin-bottom:6px;display:flex;align-items:center;gap:4px">' + stars + '<span style="color:var(--fg-subtle);margin-left:4px">(' + p.reviews + ')</span></div>';
+    html += '<div class="d-flex align-items-center justify-content-between">';
+    html += '<span class="fw-bold" style="font-size:1.05rem;color:var(--fg)">$' + p.price.toFixed(2) + '</span>';
+    html += '<button class="btn btn-g btn-sm" style="padding:.35rem .75rem;font-size:.72rem;min-height:36px" onclick="event.stopPropagation();addToCart(' + p.id + ')"><i class="fa-solid fa-plus me-1"></i>Add</button>';
+    html += '</div></div></div></div>';
+  });
+  g.innerHTML = html;
+}
+
+function resetFilters() {
+  document.getElementById('cFl').value = '';
+  document.getElementById('sFl').value = 'default';
+  document.getElementById('sIn').value = '';
+  rProds();
+}
+
+function fCat(cat) {
+  document.getElementById('cFl').value = cat;
+  rProds();
+  document.getElementById('marketplace').scrollIntoView({behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH — Inline Dropdown
+   ═══════════════════════════════════════════════════════ */
+function onS() {
+  var q = document.getElementById('sIn').value.toLowerCase().trim();
+  var drp = document.getElementById('sDrp');
+  if (q.length < 2) { drp.classList.remove('op'); drp.innerHTML = ''; return; }
+  var matches = PRODUCTS.filter(function(p) { return p.name.toLowerCase().indexOf(q) > -1 || p.cat.toLowerCase().indexOf(q) > -1; }).slice(0, 5);
+  if (matches.length === 0) { drp.classList.remove('op'); return; }
+  var html = '';
+  matches.forEach(function(p) {
+    html += '<div class="sdi" onclick="document.getElementById(\'sIn\').value=\'' + p.name + '\';rProds();document.getElementById(\'sDrp\').classList.remove(\'op\')">';
+    html += '<img src="' + p.img + '" alt="" style="width:32px;height:32px;border-radius:6px;object-fit:cover">';
+    html += '<div><div style="font-size:.82rem;font-weight:600;color:var(--fg)">' + p.name + '</div><div style="font-size:.7rem;color:var(--fg-subtle)">' + p.cat + ' · $' + p.price.toFixed(2) + '</div></div>';
+    html += '</div>';
+  });
+  drp.innerHTML = html;
+  drp.classList.add('op');
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH MODAL (Cmd+K)
+   ═══════════════════════════════════════════════════════ */
+function openSearch() {
+  var m = document.getElementById('searchModal');
+  m.classList.add('sh');
+  var inp = document.getElementById('searchModalInput');
+  inp.value = '';
+  document.getElementById('searchModalResults').innerHTML = '<div style="padding:1rem;text-align:center;font-size:.84rem;color:var(--fg-subtle)">Type to search products, categories, and more...</div>';
+  setTimeout(function() { inp.focus(); }, 100);
+}
+function closeSearch() {
+  document.getElementById('searchModal').classList.remove('sh');
+}
+function onSearchModal() {
+  var q = document.getElementById('searchModalInput').value.toLowerCase().trim();
+  var res = document.getElementById('searchModalResults');
+  if (q.length < 1) { res.innerHTML = '<div style="padding:1rem;text-align:center;font-size:.84rem;color:var(--fg-subtle)">Type to search products, categories, and more...</div>'; return; }
+  var matches = PRODUCTS.filter(function(p) { return p.name.toLowerCase().indexOf(q) > -1 || p.cat.toLowerCase().indexOf(q) > -1; });
+  if (matches.length === 0) { res.innerHTML = '<div style="padding:1.5rem;text-align:center;font-size:.84rem;color:var(--fg-subtle)"><i class="fa-solid fa-box-open" style="font-size:1.5rem;display:block;margin-bottom:.5rem"></i>No results for "' + q + '"</div>'; return; }
+  var html = '';
+  matches.forEach(function(p) {
+    html += '<div class="sdi" style="border-radius:var(--rs);padding:.75rem 1rem" onclick="closeSearch();fCat(\'' + p.cat + '\')">';
+    html += '<img src="' + p.img + '" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover">';
+    html += '<div style="flex:1;min-width:0"><div style="font-size:.85rem;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + p.name + '</div><div style="font-size:.72rem;color:var(--fg-subtle)">' + p.cat + '</div></div>';
+    html += '<span style="font-weight:700;color:var(--fg);font-size:.88rem">$' + p.price.toFixed(2) + '</span>';
+    html += '</div>';
+  });
+  res.innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════════
+   WISHLIST
+   ═══════════════════════════════════════════════════════ */
+function tglWl(id) {
+  var idx = wishlist.indexOf(id);
+  if (idx > -1) { wishlist.splice(idx, 1); showT('Removed from wishlist', 'inf'); }
+  else { wishlist.push(id); showT('Added to wishlist', 'ok'); }
+  rProds();
+}
+
+/* ═══════════════════════════════════════════════════════
+   CART
+   ═══════════════════════════════════════════════════════ */
+function addToCart(id) {
+  var existing = cart.find(function(c) { return c.id === id; });
+  if (existing) { existing.qty++; }
+  else { cart.push({id: id, qty: 1}); }
+  updateCartUI();
+  var p = PRODUCTS.find(function(x) { return x.id === id; });
+  showT((p ? p.name : 'Item') + ' added to cart', 'ok');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(c) { return c.id !== id; });
+  updateCartUI();
+  renderCartItems();
+}
+
+function changeQty(id, delta) {
+  var item = cart.find(function(c) { return c.id === id; });
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty < 1) { removeFromCart(id); return; }
+  updateCartUI();
+  renderCartItems();
+}
+
+function updateCartUI() {
+  var total = cart.reduce(function(s, c) { return s + c.qty; }, 0);
+  var bdg = document.getElementById('cBdg');
+  if (total > 0) { bdg.textContent = total; bdg.style.display = 'inline'; }
+  else { bdg.style.display = 'none'; }
+}
+
+function renderCartItems() {
+  var cont = document.getElementById('cItems');
+  var empty = document.getElementById('cEmpty');
+  var sub = document.getElementById('cSub');
+  var shp = document.getElementById('cShp');
+
+  if (cart.length === 0) {
+    cont.innerHTML = '';
+    cont.appendChild(empty);
+    empty.style.display = 'block';
+    sub.textContent = '$0.00';
+    shp.textContent = 'Free';
+    return;
+  }
+  empty.style.display = 'none';
+  var html = '';
+  var subtotal = 0;
+  cart.forEach(function(c) {
+    var p = PRODUCTS.find(function(x) { return x.id === c.id; });
+    if (!p) return;
+    var lineTotal = p.price * c.qty;
+    subtotal += lineTotal;
+    html += '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:center">';
+    html += '<img src="' + p.img + '" alt="' + p.name + '" style="width:56px;height:56px;border-radius:var(--rs);object-fit:cover;flex-shrink:0">';
+    html += '<div style="flex:1;min-width:0"><div style="font-size:.84rem;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + p.name + '</div>';
+    html += '<div style="font-size:.78rem;color:var(--fg-muted);margin-top:2px">$' + p.price.toFixed(2) + ' each</div>';
+    html += '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">';
+    html += '<button onclick="changeQty(' + p.id + ',-1)" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--fg)" aria-label="Decrease quantity"><i class="fa-solid fa-minus"></i></button>';
+    html += '<span style="font-weight:700;font-size:.85rem;min-width:20px;text-align:center;color:var(--fg)">' + c.qty + '</span>';
+    html += '<button onclick="changeQty(' + p.id + ',1)" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--fg)" aria-label="Increase quantity"><i class="fa-solid fa-plus"></i></button>';
+    html += '</div></div>';
+    html += '<div style="text-align:right;flex-shrink:0"><div style="font-weight:700;font-size:.88rem;color:var(--fg)">$' + lineTotal.toFixed(2) + '</div>';
+    html += '<button onclick="removeFromCart(' + p.id + ')" style="background:none;border:none;color:var(--err);cursor:pointer;font-size:.72rem;margin-top:4px" aria-label="Remove item"><i class="fa-solid fa-trash me-1"></i>Remove</button></div>';
+    html += '</div>';
+  });
+  cont.innerHTML = html;
+  sub.textContent = '$' + subtotal.toFixed(2);
+  shp.textContent = subtotal >= 50 ? 'Free' : '$4.99';
+}
+
+function tglCart() {
+  var ovl = document.getElementById('cOvl');
+  var dr = document.getElementById('cDr');
+  var isOpen = dr.classList.contains('op');
+  if (isOpen) { ovl.classList.remove('op'); dr.classList.remove('op'); ovl.setAttribute('aria-hidden','true'); }
+  else { ovl.classList.add('op'); dr.classList.add('op'); ovl.setAttribute('aria-hidden','false'); renderCartItems(); }
+}
+
+function checkout() {
+  if (cart.length === 0) { showT('Your cart is empty', 'wrn'); return; }
+
+  var items = cart.map(function(c) {
+    var p = PRODUCTS.find(function(x) { return x.id === c.id; });
+    return p || null;
+  }).filter(Boolean);
+
+  var unready = items.filter(function(p) {
+    return !p.affiliateLink || p.affiliateLink.indexOf('REPLACE_WITH') === 0;
+  });
+  if (unready.length > 0) {
+    showT('Add your real Shopee/Lazada affiliate link for "' + unready[0].name + '" first', 'wrn');
+    return;
+  }
+
+  // Shopee and Lazada don't support a merged multi-item cart link like
+  // Amazon does, so each item opens its own real tracked affiliate link
+  // in a new tab. The shopper completes each purchase on Shopee/Lazada
+  // directly; you earn commission on every completed order.
+  showT('Opening ' + items.length + ' item(s) on Shopee/Lazada...', 'inf');
+  items.forEach(function(p, i) {
+    setTimeout(function() { window.open(p.affiliateLink, '_blank'); }, i * 400);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   NOTIFICATIONS
+   ═══════════════════════════════════════════════════════ */
+function renderNotifs() {
+  var lst = document.getElementById('nLst');
+  var bdg = document.getElementById('nBdg');
+  var unread = notifications.filter(function(n) { return !n.read; }).length;
+  if (unread > 0) { bdg.textContent = unread; bdg.style.display = 'inline'; }
+  else { bdg.style.display = 'none'; }
+  var html = '';
+  notifications.forEach(function(n) {
+    html += '<div class="sdi" onclick="markRead(' + n.id + ')" style="' + (n.read ? 'opacity:.6' : '') + '">';
+    html += '<i class="' + n.icon + '" style="color:var(--gold);font-size:.85rem"></i>';
+    html += '<div style="flex:1;min-width:0"><div style="font-size:.8rem;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + n.text + '</div>';
+    html += '<div style="font-size:.68rem;color:var(--fg-subtle)">' + n.time + '</div></div>';
+    if (!n.read) html += '<div style="width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0"></div>';
+    html += '</div>';
+  });
+  lst.innerHTML = html;
+}
+function markRead(id) {
+  var n = notifications.find(function(x) { return x.id === id; });
+  if (n) n.read = true;
+  renderNotifs();
+}
+function tglN() {
+  var drp = document.getElementById('nDrp');
+  var btn = document.getElementById('nBtn');
+  var isOpen = drp.classList.contains('op');
+  drp.classList.toggle('op');
+  btn.setAttribute('aria-expanded', !isOpen);
+  if (!isOpen) renderNotifs();
+}
+
+/* ═══════════════════════════════════════════════════════
+   AUTH SYSTEM
+   ═══════════════════════════════════════════════════════ */
+async function hashPw(pw) {
+  var enc = new TextEncoder().encode(pw);
+  var buf = await crypto.subtle.digest('SHA-256', enc);
+  return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2,'0'); }).join('');
+}
+
+function oAuth(mode, role) {
+  authMode = mode;
+  authRole = role || 'customer';
+  var m = document.getElementById('authM');
+  var title = document.getElementById('authTitle');
+  var sub = document.getElementById('authSub');
+  var nameG = document.getElementById('authNameG');
+  var roleG = document.getElementById('authRoleG');
+  var btn = document.getElementById('authBtn');
+  var toggleTxt = document.getElementById('authToggleTxt');
+  var toggleLink = document.getElementById('authToggleLink');
+
+  if (mode === 'signup') {
+    title.textContent = 'Create Account';
+    sub.textContent = 'Join the Imperium marketplace';
+    nameG.classList.remove('d-none');
+    roleG.classList.remove('d-none');
+    document.getElementById('authRole').value = authRole;
+    btn.textContent = 'Create Account';
+    toggleTxt.textContent = 'Already have an account? ';
+    toggleLink.textContent = 'Sign In';
+  } else {
+    title.textContent = 'Welcome Back';
+    sub.textContent = 'Sign in to your account';
+    nameG.classList.add('d-none');
+    roleG.classList.add('d-none');
+    btn.textContent = 'Sign In';
+    toggleTxt.textContent = "Don't have an account? ";
+    toggleLink.textContent = 'Create One';
+  }
+  m.classList.add('sh');
+}
+function clAuth() {
+  document.getElementById('authM').classList.remove('sh');
+}
+function tglAuthMode() {
+  authMode = authMode === 'signup' ? 'signin' : 'signup';
+  oAuth(authMode, authRole);
+}
+
+function chkPw() {
+  var pw = document.getElementById('authPass').value;
+  var bar = document.getElementById('pwBar');
+  var txt = document.getElementById('pwTxt');
+  bar.className = 'sf';
+  if (pw.length === 0) { txt.textContent = ''; return; }
+  var score = 0;
+  if (pw.length >= 8) score++;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+  if (/\d/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  if (score <= 1) { bar.classList.add('w'); txt.textContent = 'Weak — add uppercase, numbers, symbols'; txt.style.color = 'var(--err)'; }
+  else if (score <= 2) { bar.classList.add('m'); txt.textContent = 'Moderate — add more variety'; txt.style.color = 'var(--wrn)'; }
+  else { bar.classList.add('s'); txt.textContent = 'Strong password'; txt.style.color = 'var(--ok)'; }
+}
+
+async function doAuth() {
+  var email = document.getElementById('authEmail').value.trim();
+  var pw = document.getElementById('authPass').value;
+  if (!email || !pw) { showT('Please fill in all fields', 'er'); return; }
+  if (authMode === 'signup') {
+    var name = document.getElementById('authName').value.trim();
+    if (!name) { showT('Please enter your name', 'er'); return; }
+    if (pw.length < 8) { showT('Password must be at least 8 characters', 'er'); return; }
+  }
+  var hashed = await hashPw(pw);
+  var sp = document.getElementById('spinner');
+  sp.classList.add('sh');
+  setTimeout(function() {
+    sp.classList.remove('sh');
+    if (authMode === 'signup') {
+      user = {name: document.getElementById('authName').value.trim(), email: email, role: document.getElementById('authRole').value};
+      showT('Account created! Welcome, ' + user.name, 'ok');
+    } else {
+      user = {name: email.split('@')[0], email: email, role: 'customer'};
+      showT('Signed in successfully!', 'ok');
+    }
+    updateNavAuth();
+    clAuth();
+  }, 1200);
+}
+
+function updateNavAuth() {
+  var navA = document.getElementById('navA');
+  if (user) {
+    var roleLabel = user.role === 'business' ? 'Seller' : 'Customer';
+    navA.innerHTML = '<div class="d-flex align-items-center gap-2"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-d));display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700">' + user.name.charAt(0).toUpperCase() + '</div><div class="d-none d-lg-block"><div style="font-size:.78rem;font-weight:600;color:var(--fg);line-height:1.2">' + user.name + '</div><div style="font-size:.62rem;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:1px">' + roleLabel + '</div></div></div><button class="btn btn-gh btn-sm" onclick="signOut()" aria-label="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button>';
+  } else {
+    navA.innerHTML = '<button class="btn btn-og btn-sm" onclick="oAuth(\'signin\',\'customer\')"><i class="fa-solid fa-right-to-bracket me-1"></i>Sign In</button>';
+  }
+}
+
+async function signOut() { await fetch('/api/auth/signout',{method:'POST'}); user=null; updateNavAuth(); showT('Signed out successfully','ok'); }
+
+/* ═══════════════════════════════════════════════════════
+   FAQ ACCORDION
+   ═══════════════════════════════════════════════════════ */
+function tFaq(btn) {
+  var item = btn.parentElement;
+  var wasOpen = item.classList.contains('op');
+  // Close all
+  document.querySelectorAll('.fqi').forEach(function(el) { el.classList.remove('op'); el.querySelector('.fqb').setAttribute('aria-expanded','false'); });
+  if (!wasOpen) { item.classList.add('op'); btn.setAttribute('aria-expanded','true'); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   AI CHATBOT
+   ═══════════════════════════════════════════════════════ */
+var chatResponses = {
+  'top sellers': 'Our top sellers right now are: 1) Wireless Noise-Cancel Earbuds ($79.99), 2) Organic Basmati Rice ($12.99), 3) Smart LED Desk Lamp ($49.99). Would you like to add any to your cart?',
+  'start selling': 'To start selling on Imperium: 1) Create a Business account, 2) Complete verification (usually <24hrs), 3) List your first product. Zero fees for your first 100 products! Ready to begin?',
+  'return': 'We offer a 30-day no-questions-asked return policy. Initiate returns from your dashboard and we handle pickup and refund. Buyer Protection covers every purchase.',
+  'shipping': 'Free shipping on orders over $50! Standard delivery: 3-5 business days. Express: 1-2 days ($9.99). We ship to 40+ countries with full tracking on every order.',
+  'protection': 'Imperium Buyer Protection covers every purchase. If your item doesn\'t match the description or doesn\'t arrive, we refund in full. All transactions are 256-bit encrypted.',
+  'default': 'I can help you with product searches, selling on Imperium, shipping, returns, and buyer protection. What would you like to know more about?'
+};
+
+function tglChat() {
+  chatOpen = !chatOpen;
+  var pan = document.getElementById('cPan');
+  var fab = document.getElementById('cFab');
+  if (chatOpen) {
+    pan.classList.add('op');
+    fab.innerHTML = '<i class="fa-solid fa-xmark" style="font-size:1.15rem"></i>';
+    fab.setAttribute('aria-expanded', 'true');
+  } else {
+    pan.classList.remove('op');
+    fab.innerHTML = '<i class="fa-solid fa-headset" style="font-size:1.15rem"></i>';
+    fab.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function sendMsg() {
+  var inp = document.getElementById('cIn');
+  var msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  appendChat(msg, 'usr');
+  // Show typing indicator
+  var bd = document.getElementById('cBd');
+  var typing = document.createElement('div');
+  typing.className = 'cbu-typing';
+  typing.id = 'typingInd';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  bd.appendChild(typing);
+  bd.scrollTop = bd.scrollHeight;
+
+  setTimeout(function() {
+    var t = document.getElementById('typingInd');
+    if (t) t.remove();
+    var response = getBotResponse(msg);
+    appendChat(response, 'bot');
+  }, 1000 + Math.random() * 800);
+}
+
+function sendQ(q) {
+  document.getElementById('cIn').value = q;
+  sendMsg();
+}
+
+function appendChat(text, type) {
+  var bd = document.getElementById('cBd');
+  var div = document.createElement('div');
+  div.className = 'cbu ' + type;
+  div.textContent = text;
+  bd.appendChild(div);
+  bd.scrollTop = bd.scrollHeight;
+}
+
+function getBotResponse(msg) {
+  var lower = msg.toLowerCase();
+  for (var key in chatResponses) {
+    if (key !== 'default' && lower.indexOf(key) > -1) return chatResponses[key];
+  }
+  // Check for product mentions
+  var productMatch = PRODUCTS.find(function(p) { return lower.indexOf(p.name.toLowerCase()) > -1; });
+  if (productMatch) return productMatch.name + ' is $' + productMatch.price.toFixed(2) + ' with a ' + productMatch.rating + '-star rating from ' + productMatch.reviews + ' reviews. Would you like to add it to your cart?';
+  // Check for greetings
+  if (lower.indexOf('hello') > -1 || lower.indexOf('hi') > -1 || lower.indexOf('hey') > -1) return 'Hello! Welcome to Imperium Mercantile. How can I assist you today?';
+  if (lower.indexOf('thank') > -1) return 'You\'re welcome! Is there anything else I can help you with?';
+  if (lower.indexOf('cart') > -1) return 'You currently have ' + cart.length + ' item(s) in your cart. Would you like to view your cart or continue shopping?';
+  return chatResponses['default'];
+}
+
+/* ═══════════════════════════════════════════════════════
+   COUNTER ANIMATION
+   ═══════════════════════════════════════════════════════ */
+function animateCounters() {
+  var els = document.querySelectorAll('[data-to]');
+  els.forEach(function(el) {
+    if (el.dataset.animated) return;
+    var rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight || rect.bottom < 0) return;
+    el.dataset.animated = '1';
+    var target = parseInt(el.dataset.to);
+    var suffix = el.dataset.sf || '';
+    var fmt = el.dataset.fmt || '';
+    var duration = 2000;
+    var start = performance.now();
+    function tick(now) {
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
+      if (fmt === 's') el.textContent = current.toLocaleString() + suffix;
+      else el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+window.addEventListener('scroll', animateCounters, {passive: true});
+
+/* ═══════════════════════════════════════════════════════
+   ADS — Interstitial / Floating / Sticky
+   ═══════════════════════════════════════════════════════ */
+var adTimer = null;
+function showIAd() {
+  var ad = document.getElementById('adI');
+  ad.classList.add('sh');
+  var tmEl = document.getElementById('adTm');
+  var secs = 10;
+  tmEl.textContent = secs;
+  adTimer = setInterval(function() {
+    secs--;
+    tmEl.textContent = secs;
+    if (secs <= 0) clIAd();
+  }, 1000);
+}
+function clIAd() {
+  document.getElementById('adI').classList.remove('sh');
+  if (adTimer) { clearInterval(adTimer); adTimer = null; }
+}
+function showFAd() { document.getElementById('adF').classList.add('sh'); }
+function clFAd() { document.getElementById('adF').classList.remove('sh'); }
+function showSAd() { document.getElementById('adS').classList.add('sh'); }
+function clSAd() { document.getElementById('adS').classList.remove('sh'); }
+
+/* ═══════════════════════════════════════════════════════
+   KEYBOARD SHORTCUTS
+   ═══════════════════════════════════════════════════════ */
+document.addEventListener('keydown', function(e) {
+  // Cmd/Ctrl + K → Open Search
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    openSearch();
+  }
+  // Esc → Close modals
+  if (e.key === 'Escape') {
+    if (document.getElementById('searchModal').classList.contains('sh')) { closeSearch(); return; }
+    if (document.getElementById('authM').classList.contains('sh')) { clAuth(); return; }
+    if (document.getElementById('adI').classList.contains('sh')) { clIAd(); return; }
+    if (chatOpen) { tglChat(); return; }
+    if (document.getElementById('cDr').classList.contains('op')) { tglCart(); return; }
+    var nDrp = document.getElementById('nDrp');
+    if (nDrp.classList.contains('op')) { nDrp.classList.remove('op'); document.getElementById('nBtn').setAttribute('aria-expanded','false'); return; }
+  }
+});
+
+// Close search modal on overlay click
+document.getElementById('searchModal').addEventListener('click', function(e) {
+  if (e.target === this) closeSearch();
+});
+
+// Close notification dropdown on outside click
+document.addEventListener('click', function(e) {
+  var btn = document.getElementById('nBtn');
+  var drp = document.getElementById('nDrp');
+  if (drp.classList.contains('op') && !btn.contains(e.target) && !drp.contains(e.target)) {
+    drp.classList.remove('op');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  // Close search dropdown
+  var sDrp = document.getElementById('sDrp');
+  var sIn = document.getElementById('sIn');
+  if (sDrp.classList.contains('op') && !sIn.contains(e.target) && !sDrp.contains(e.target)) {
+    sDrp.classList.remove('op');
+  }
+});
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════ */
+async function restoreSession() {
+  try { const r=await fetch('/api/auth/me'); const d=await r.json(); if(d.user){ user=d.user; updateNavAuth(); } } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  AOS.init({ duration: 700, once: true, offset: 60 });
+  // Show skeleton then render products
+  renderSkeletons();
+  setTimeout(function() {
+    rProds();
+    AOS.refresh();
+  }, 600);
+  // Init nav auth
+  updateNavAuth();
+  restoreSession();
+  // Init notifications
+  renderNotifs();
+  // Counter animation
+  animateCounters();
+  // Ads timing
+  setTimeout(showIAd, 8000);
+  setTimeout(showFAd, 15000);
+  setTimeout(showSAd, 5000);
+  // Auto-close sticky ad
+  setTimeout(function() {
+    var adS = document.getElementById('adS');
+    if (adS.classList.contains('sh')) setTimeout(clSAd, 12000);
+  }, 5000);
+});
+
+// Respect prefers-reduced-motion for AOS
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('[data-aos]').forEach(function(el) { el.removeAttribute('data-aos'); el.removeAttribute('data-aos-delay'); });
+}
+</script>
+</body>
+</html>
