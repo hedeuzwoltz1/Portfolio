@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roel Cabillo | Full-Stack Developer &amp; Video Editor</title>
+  <meta name="description" content="Portfolio of Roel Cabillo — Full-Stack Developer &amp; Video Editor. BSIT student at Davao del Norte State College. Clean interfaces, interactive experiences, and polished visual media.">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Roel Cabillo">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://roelcabillo.dev/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Roel Cabillo | Full-Stack Developer &amp; Video Editor">
+  <meta property="og:description" content="Clean interfaces, interactive experiences, and compelling visual media. Capstone platforms, web apps, and motion work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://roelcabillo.dev/">
+  <meta property="og:image" content="https://roelcabillo.dev/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Roel Cabillo Portfolio">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roel Cabillo | Full-Stack Developer &amp; Video Editor">
+  <meta name="twitter:description" content="Clean interfaces, interactive experiences, and compelling visual media.">
+  <meta name="twitter:image" content="https://roelcabillo.dev/assets/img/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <!-- Fonts: preconnect + display=swap keeps text visible during load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Apply theme before paint to avoid flash */
+    document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Roel Cabillo","jobTitle":"Full-Stack Developer & Video Editor","email":"mailto:cabillo.roel@dnsc.edu.ph","url":"https://roelcabillo.dev/","alumniOf":"Davao del Norte State College","sameAs":["https://github.com/roelcabillo","https://linkedin.com/in/roelcabillo"]}</script>
+</head>
+<body class="intro-active">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== CINEMATIC INTRO: LAPTOP CODING ========== -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
+    <div class="intro-bg" aria-hidden="true">
+      <div class="intro-scanlines"></div>
+      <div class="intro-vignette"></div>
+    </div>
+
+    <div class="intro-stage">
+      <!-- Laptop (CSS 3D) -->
+      <div class="laptop" id="laptop">
+        <div class="laptop-shell">
+          <div class="laptop-screen">
+            <div class="laptop-bezel">
+              <div class="laptop-camera" aria-hidden="true"></div>
+              <div class="terminal" id="terminal">
+                <div class="terminal-bar">
+                  <span class="term-dot term-dot-r"></span>
+                  <span class="term-dot term-dot-y"></span>
+                  <span class="term-dot term-dot-g"></span>
+                  <span class="term-title">roel@portfolio — zsh</span>
+                </div>
+                <div class="terminal-body" id="terminal-body" aria-live="polite">
+                  <!-- lines injected by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="laptop-base">
+            <div class="laptop-notch"></div>
+          </div>
+        </div>
+        <div class="laptop-shadow"></div>
+      </div>
+
+      <div class="intro-copy">
+        <p class="intro-eyebrow" id="intro-title">Boot sequence</p>
+        <p class="intro-prompt" id="intro-prompt">
+          <span class="intro-prompt-key">Press</span>
+          <kbd class="intro-kbd">Enter</kbd>
+          <span class="intro-prompt-key">to open portfolio</span>
+        </p>
+        <button type="button" class="intro-enter-btn" id="intro-enter">
+          Enter portfolio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HEADER / NAV ========== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Roel Cabillo, back to top">
+        <span class="brand-mark" aria-hidden="true">RC</span>
+        <span class="brand-name">Roel Cabillo</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="assets/Roel-Cabillo-CV.pdf" download="Roel-Cabillo-CV.pdf">Download CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="header-search" id="header-search" type="button" aria-label="Search (Ctrl K)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span class="header-search-text">Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <a class="btn-nav-cv" href="assets/Roel-Cabillo-CV.pdf" download="Roel-Cabillo-CV.pdf" aria-label="Download CV">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>CV</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-photo"></div>
+        <div class="hero-veil"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-status reveal" style="--i:0" role="status">
+          <span class="hero-status-dot" aria-hidden="true"></span>
+          Open to entry-level roles
+        </div>
+        <h1 class="hero-title reveal" id="hero-title" style="--i:1">
+          Roel<br>Cabillo
+        </h1>
+
+        <p class="hero-role reveal" style="--i:2">
+          <span class="visually-hidden">Full-Stack Developer and Video Editor.</span>
+          <span class="role-text" id="role-text" aria-hidden="true">Full-Stack Developer</span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero-lead reveal" style="--i:3">
+          Full-stack developer &amp; video editor focused on clean interfaces, solid architecture,
+          and story-driven motion. Capstone platforms, interactive tools, and polished visual work.
+        </p>
+
+        <div class="hero-actions reveal" style="--i:4">
+          <a class="btn btn-gold" href="#projects">View Work</a>
+          <a class="btn btn-ghost" href="#contact">Contact</a>
+          <a class="btn btn-ghost" href="assets/Roel-Cabillo-CV.pdf" download="Roel-Cabillo-CV.pdf">Download CV</a>
+
+          <ul class="social" aria-label="Social profiles">
+            <li>
+              <a href="https://github.com/roelcabillo" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/roelcabillo" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://facebook.com/roel.cabillo" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.7 4.54-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.34l-.53 3.49h-2.81V24C19.61 23.1 24 18.1 24 12.07Z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <ul class="hero-proof reveal" style="--i:5" aria-label="Key highlights">
+          <li>
+            <span class="proof-value" data-count="5" data-suffix="+">0</span>
+            <span class="proof-label">Featured projects</span>
+          </li>
+          <li>
+            <span class="proof-value" data-count="4">0</span>
+            <span class="proof-label">Certifications</span>
+          </li>
+          <li>
+            <span class="proof-value">FE · 3D · Video</span>
+            <span class="proof-label">Core focus</span>
+          </li>
+        </ul>
+        <div class="feature-strip reveal" style="--i:6">
+          <a class="feature-chip" href="demos/index.html">▶ Live demos</a>
+          <a class="feature-chip" href="#projects">Selected work</a>
+          <a class="feature-chip" href="assets/Roel-Cabillo-CV.pdf" download="Roel-Cabillo-CV.pdf">Download CV</a>
+          <span class="feature-chip" title="Press ⌘K or Ctrl+K">⌘K Command palette</span>
+          <span class="feature-chip">Chat assistant</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-light" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="section-head">
+          <p class="section-eyebrow">About</p>
+          <h2 id="about-title">Building at the intersection of code, space and story</h2>
+        </div>
+
+        <div class="about-body">
+          <p class="about-lead">
+            I'm a 4th-year BSIT student at <strong>Davao del Norte State College</strong>, focused on
+            frontend development, interactive web experiences, and video editing.
+          </p>
+          <p>
+            My work spans academic capstone projects, OJT in enterprise environments, and browser-based
+            games that teach data and security concepts. I care about clean architecture, responsive
+            performance, and visuals that feel intentional.
+          </p>
+          <p>
+            I'm looking for an <strong>entry-level frontend role</strong> where I can
+            contribute to real products, grow under mentorship, and keep sharpening both engineering and
+            visual storytelling skills.
+          </p>
+          <ul class="about-points">
+            <li><strong>Education:</strong> BSIT · 4th year · Davao del Norte State College</li>
+            <li><strong>Track:</strong> Web / frontend development (with networking &amp; security foundations)</li>
+            <li><strong>Strengths:</strong> Responsive UI, interactive experiences, video &amp; motion</li>
+            <li><strong>Mindset:</strong> Learn fast, document clearly, ship carefully</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Capabilities</p>
+          <h2 id="skills-title">Skills &amp; tools</h2>
+          <p>Grouped so recruiters can scan keywords fast — languages, frameworks, tools, networking, interactive, and motion.</p>
+        </div>
+
+        <div class="skills-grid skills-grid-expanded">
+          <article class="skill-card reveal-up">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h10M4 18h14"/><path d="M16 9l4 3-4 3"/></svg>
+            </div>
+            <h3>Languages</h3>
+            <p class="skill-desc">Core building blocks I write every day.</p>
+            <ul class="skill-tags">
+              <li>JavaScript</li>
+              <li>HTML5</li>
+              <li>CSS / SCSS</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-up">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            </div>
+            <h3>Frameworks &amp; UI</h3>
+            <p class="skill-desc">Libraries and systems for production interfaces.</p>
+            <ul class="skill-tags">
+              <li>React</li>
+              <li>Tailwind CSS</li>
+              <li>Bootstrap</li>
+              <li>Node.js</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-up">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            </div>
+            <h3>Tools &amp; Version Control</h3>
+            <p class="skill-desc">Collaboration and delivery workflow.</p>
+            <ul class="skill-tags">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+              <li>Browser DevTools</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-up">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Networking &amp; Security</h3>
+            <p class="skill-desc">Foundations from certs and lab work.</p>
+            <ul class="skill-tags">
+              <li>Cisco Packet Tracer</li>
+              <li>Routing basics</li>
+              <li>Ethical Hacking fundamentals</li>
+              <li>Vulnerability awareness</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-up">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            </div>
+            <h3>Interactive &amp; 3D</h3>
+            <p class="skill-desc">Spatial thinking for web experiences.</p>
+            <ul class="skill-tags">
+              <li>3D concepts</li>
+              <li>Web graphics</li>
+              <li>Interactive UI</li>
+              <li>Spatial layout</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal-up">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+            </div>
+            <h3>Video &amp; Motion</h3>
+            <p class="skill-desc">Story-driven cuts and visual hierarchy.</p>
+            <ul class="skill-tags">
+              <li>Animation NC II</li>
+              <li>Keyframing</li>
+              <li>Composition</li>
+              <li>Narrative editing</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tech-marquee" aria-hidden="true">
+          <div class="tech-marquee-track">
+            <span>React</span><span>JavaScript</span><span>HTML5</span><span>CSS</span><span>Tailwind</span><span>Node.js</span><span>Git</span><span>3D Web</span><span>Motion</span><span>Video Editing</span><span>UI Design</span><span>Responsive</span>
+            <span>React</span><span>JavaScript</span><span>HTML5</span><span>CSS</span><span>Tailwind</span><span>Node.js</span><span>Git</span><span>3D Web</span><span>Motion</span><span>Video Editing</span><span>UI Design</span><span>Responsive</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section section-bordered" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Selected work</p>
+          <h2 id="projects-title">Featured projects</h2>
+          <p>Capstone platforms, web apps and interactive games — with live playable demos where available. <a href="demos/index.html" style="color:var(--gold);font-weight:600">All live demos →</a></p>
+        </div>
+
+        <div class="project-filters" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="capstone">Capstone</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">Web app</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="game">Games</button>
+        </div>
+
+        <div class="project-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="project-search" placeholder="Search projects, tech, tools…" aria-label="Search projects" autocomplete="off">
+        </div>
+        <p class="project-empty" id="project-empty" hidden>No projects match your search. Try another keyword.</p>
+
+        <ol class="projects">
+          <li class="project reveal-up" data-category="capstone">
+            <figure class="project-media">
+              <img src="assets/img/lakbay-magellan.webp" width="1200" height="661" loading="lazy" decoding="async"
+                   alt="Lakbay Magellan travel portal showing the Battle of Mactan illustration">
+            </figure>
+            <div class="project-body">
+              <p class="project-type">Capstone project · Case study</p>
+              <h3>Lakbay Magellan</h3>
+              <dl class="project-meta">
+                <div>
+                  <dt>Problem &amp; goal</dt>
+                  <dd>Make local heritage and travel planning easier to explore through a single modern portal instead of scattered static pages. Focused on destination discovery and itinerary-oriented browsing for users in the Davao region and beyond.</dd>
+                </div>
+                <div>
+                  <dt>My role</dt>
+                  <dd>Led frontend implementation: information architecture, responsive layouts, interactive destination flows, visual hierarchy, and UI polish. Collaborated on content structure and performance decisions.</dd>
+                </div>
+                <div>
+                  <dt>Tech stack</dt>
+                  <dd>HTML5, CSS3 / modern layout (Flexbox + Grid), vanilla JavaScript, responsive design patterns, progressive image loading.</dd>
+                </div>
+                <div>
+                  <dt>Key features</dt>
+                  <dd>Destination discovery, heritage content presentation (Battle of Mactan and local sites), itinerary-oriented browsing, mobile-first interface, clear visual hierarchy.</dd>
+                </div>
+                <div>
+                  <dt>Outcome &amp; lessons</dt>
+                  <dd>Delivered a cohesive, scannable experience that balances rich visual storytelling with performance on slower devices. Prioritized progressive disclosure and hierarchy so content remains usable under constrained bandwidth.</dd>
+                </div>
+              </dl>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS / Grid</li>
+                <li>JavaScript</li>
+                <li>Responsive</li>
+                <li>UX</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="project reveal-up" data-category="web">
+            <figure class="project-media">
+              <img src="assets/img/mangrove-monitoring.webp" width="1365" height="596" loading="lazy" decoding="async"
+                   alt="Mangrove Monitoring System dashboard for Panabo City">
+            </figure>
+            <div class="project-body">
+              <p class="project-type">Web application</p>
+              <h3>Mangrove Monitoring</h3>
+              <dl class="project-meta">
+                <div>
+                  <dt>Problem &amp; goal</dt>
+                  <dd>Help monitor and protect Panabo City conservation zones with clearer spatial previews and admin-friendly dashboards.</dd>
+                </div>
+                <div>
+                  <dt>My role &amp; tech</dt>
+                  <dd>Built data-oriented UI surfaces for monitoring views and administrative workflows. Dashboard patterns, spatial UI concepts.</dd>
+                </div>
+                <div>
+                  <dt>Key features</dt>
+                  <dd>Conservation zone overview, spatial previews, administrative dashboard layouts focused on clarity.</dd>
+                </div>
+                <div>
+                  <dt>Challenges &amp; lessons</dt>
+                  <dd>Turned dense environmental data into scannable screens; learned to design for operators, not just demos.</dd>
+                </div>
+              </dl>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Dashboard</li>
+                <li>Spatial UI</li>
+                <li>Data visualization</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="project reveal-up" data-category="game">
+            <figure class="project-media">
+              <img src="assets/img/data-warden.webp" width="1365" height="630" loading="lazy" decoding="async"
+                   alt="Data Warden: CRUD Defender arcade game screen">
+            </figure>
+            <div class="project-body">
+              <p class="project-type">Arcade web game</p>
+              <h3>Data Warden: CRUD Defender Ultimate</h3>
+              <dl class="project-meta">
+                <div>
+                  <dt>Problem &amp; goal</dt>
+                  <dd>Teach real-time database / HTTP request concepts through play instead of slides alone.</dd>
+                </div>
+                <div>
+                  <dt>My role &amp; tech</dt>
+                  <dd>Game UI, interaction timing, and educational framing in the browser. JavaScript, real-time interaction patterns.</dd>
+                </div>
+                <div>
+                  <dt>Key features</dt>
+                  <dd>Arcade loop, hotkey-driven interception of requests, feedback that reinforces CRUD thinking.</dd>
+                </div>
+                <div>
+                  <dt>Challenges &amp; lessons</dt>
+                  <dd>Kept controls responsive while teaching a concept; learned that feedback timing is as important as visuals.</dd>
+                </div>
+              </dl>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Game UI</li>
+                <li>Real-time</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold demo-btn" data-demo="demos/data-warden.html" data-title="Data Warden: CRUD Defender Ultimate">Play live demo</button>
+                <a class="btn btn-ghost" href="demos/data-warden.html" target="_blank" rel="noopener">Open full screen</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="project reveal-up" data-category="game">
+            <figure class="project-media">
+              <img src="assets/img/schema-defender-dx.webp" width="1365" height="629" loading="lazy" decoding="async"
+                   alt="Schema Defender DX tower defense game screen">
+            </figure>
+            <div class="project-body">
+              <p class="project-type">Web game</p>
+              <h3>Schema Defender DX — Query Knight</h3>
+              <dl class="project-meta">
+                <div>
+                  <dt>Problem &amp; goal</dt>
+                  <dd>Make database/security threats tangible by turning schema defense into a tower-defense style experience.</dd>
+                </div>
+                <div>
+                  <dt>My role &amp; tech</dt>
+                  <dd>Interactive frontend systems for waves of threats against a protected core. Game loop, UI state, frontend logic.</dd>
+                </div>
+                <div>
+                  <dt>Key features</dt>
+                  <dd>Core protection gameplay, incoming “rogue request” threats, arcade-style progression.</dd>
+                </div>
+                <div>
+                  <dt>Challenges &amp; lessons</dt>
+                  <dd>Simplified complex security ideas into readable game states without losing the teaching goal.</dd>
+                </div>
+              </dl>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Tower defense</li>
+                <li>Interactive</li>
+                <li>Frontend</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold demo-btn" data-demo="demos/schema-defender.html" data-title="Schema Defender DX — Query Knight">Play live demo</button>
+                <a class="btn btn-ghost" href="demos/schema-defender.html" target="_blank" rel="noopener">Open full screen</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="project reveal-up" data-category="web">
+            <figure class="project-media project-media-embed">
+              <div class="project-media-fallback">
+                <span class="project-type">Retail web app</span>
+                <strong>Imperium Mercantile</strong>
+                <p>Premium product sales UI with cart, search, and affiliate checkout flow.</p>
+              </div>
+            </figure>
+            <div class="project-body">
+              <p class="project-type">Web application</p>
+              <h3>Imperium Mercantile</h3>
+              <dl class="project-meta">
+                <div>
+                  <dt>Problem &amp; goal</dt>
+                  <dd>Build a polished retail storefront experience with product discovery, cart, and affiliate-ready checkout for Shopee/Lazada style flows.</dd>
+                </div>
+                <div>
+                  <dt>My role &amp; tech</dt>
+                  <dd>Full frontend — product grid, cart drawer, search, theme toggle, chatbot helper, and responsive layout. HTML, CSS, JavaScript.</dd>
+                </div>
+                <div>
+                  <dt>Key features</dt>
+                  <dd>Product catalog, cart &amp; wishlist patterns, dark/light theme, command search, notifications, mobile-ready UI.</dd>
+                </div>
+                <div>
+                  <dt>Challenges &amp; lessons</dt>
+                  <dd>Kept a large UI coherent and fast; learned to structure commerce patterns so affiliate links can replace placeholders cleanly.</dd>
+                </div>
+              </dl>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>E-commerce UI</li>
+                <li>JavaScript</li>
+                <li>Responsive</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold demo-btn" data-demo="demos/imperium-mercantile.html" data-title="Imperium Mercantile">Open live demo</button>
+                <a class="btn btn-ghost" href="demos/imperium-mercantile.html" target="_blank" rel="noopener">Open full screen</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="project reveal-up" data-category="web">
+            <figure class="project-media project-media-embed">
+              <div class="project-media-fallback">
+                <span class="project-type">Interactive document system</span>
+                <strong style="display:block;margin:.4rem 0;color:var(--fg)">Fuyutake Nexus Global</strong>
+                <span style="color:var(--muted);font-size:var(--fs-base)">Master Development Plan · Tier 1–5 · Strategy AI</span>
+              </div>
+            </figure>
+            <div class="project-body">
+              <p class="project-type">Web application</p>
+              <h3>Fuyutake Nexus Global — Master Plan</h3>
+              <dl class="project-meta">
+                <div>
+                  <dt>Problem &amp; goal</dt>
+                  <dd>Present a large multi-tier business development plan as a navigable, searchable, AI-assisted interactive document instead of a static PDF.</dd>
+                </div>
+                <div>
+                  <dt>My role &amp; tech</dt>
+                  <dd>Full frontend system: chapter navigation, search, progress tracking, local strategy AI copilot, tier portfolio architecture, and document UI. HTML, CSS, vanilla JavaScript.</dd>
+                </div>
+                <div>
+                  <dt>Key features</dt>
+                  <dd>Sidebar TOC, full-text search, chapter loader, scroll progress, Tier 1–5 portfolio model, local plan-aware AI advisor, export/upload hooks.</dd>
+                </div>
+              </dl>
+              <ul class="project-tags" aria-label="Technologies used">
+                <li>Interactive docs</li>
+                <li>JavaScript</li>
+                <li>UI systems</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-gold demo-btn" data-demo="demos/fuyutake-nexus.html" data-title="Fuyutake Nexus Global">Open live demo</button>
+                <a class="btn btn-ghost" href="demos/fuyutake-nexus.html" target="_blank" rel="noopener">Open full screen</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+
+    <!-- Experience / Education -->
+    <section class="section section-light" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Path</p>
+          <h2 id="experience-title">Experience, OJT &amp; education</h2>
+          <p>Academic projects, industry exposure, and formal training that shape how I build.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal-up">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-type">Industry exposure</p>
+              <h3>On-the-Job Training (OJT)</h3>
+              <p class="timeline-meta">Enterprise software environment · Collaborative codebase</p>
+              <p>Completed OJT with hands-on exposure to enterprise software practices and teamwork on shared codebases. Strengthened habits around communication, code hygiene, and shipping within real constraints.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal-up">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-type">Capstone</p>
+              <h3>Lakbay Magellan — IT Capstone</h3>
+              <p class="timeline-meta">Interactive travel &amp; heritage portal</p>
+              <p>Led frontend work on a capstone platform for destination discovery and itinerary-oriented browsing, with emphasis on responsive UX and clear information hierarchy.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal-up">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-type">Applied projects</p>
+              <h3>Web apps &amp; educational games</h3>
+              <p class="timeline-meta">Mangrove Monitoring · Data Warden · Schema Defender DX</p>
+              <p>Built dashboards and browser-based games that teach data and security concepts through interaction — practice in UI state, feedback design, and performance-minded frontend work.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal-up">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-type">Education</p>
+              <h3>BSIT · Davao del Norte State College</h3>
+              <p class="timeline-meta">4th year · Bachelor of Science in Information Technology</p>
+              <p>Building a foundation in software development, networking, and systems while applying skills through capstone work, OJT, and interactive projects.</p>
+            </div>
+          </li>
+          <li class="timeline-item reveal-up">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <p class="timeline-type">Formal training</p>
+              <h3>Certifications &amp; national credentials</h3>
+              <p class="timeline-meta">Ethical Hacking · Cisco Packet Tracer · Animation NC II</p>
+              <p>Credentials covering cybersecurity foundations, networking labs, and national animation standards — supporting both technical depth and visual storytelling.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section" id="certificates" aria-labelledby="certs-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">Credentials</p>
+          <h2 id="certs-title">Certifications</h2>
+          <p>Select a certificate to view it in full size — proof of formal training and industry exposure.</p>
+        </div>
+
+        <ul class="certs">
+          <li>
+            <button class="cert reveal-up" type="button" data-full="assets/img/ethical-hacking.webp" data-title="Ethical Hacking" data-alt="Ethical Hacking certificate">
+              <span class="cert-thumb"><img src="assets/img/ethical-hacking.webp" width="1600" height="1084" loading="lazy" decoding="async" alt=""></span>
+              <span class="cert-body">
+                <span class="cert-type">Cybersecurity</span>
+                <span class="cert-title">Ethical Hacking</span>
+                <span class="cert-text">Foundations in web security, vulnerability assessments, and defensive countermeasures.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="cert reveal-up" type="button" data-full="assets/img/packet-tracer.webp" data-title="Cisco Packet Tracer" data-alt="Cisco Packet Tracer certificate">
+              <span class="cert-thumb"><img src="assets/img/packet-tracer.webp" width="1600" height="1084" loading="lazy" decoding="async" alt=""></span>
+              <span class="cert-body">
+                <span class="cert-type">Networking</span>
+                <span class="cert-title">Cisco Packet Tracer</span>
+                <span class="cert-text">Network infrastructure setup, routing protocols, and diagnostic troubleshooting.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="cert reveal-up" type="button" data-full="assets/img/ojt-completion.webp" data-title="OJT Completion" data-alt="On-the-job training completion certificate">
+              <span class="cert-thumb"><img src="assets/img/ojt-completion.webp" width="1600" height="1159" loading="lazy" decoding="async" alt=""></span>
+              <span class="cert-body">
+                <span class="cert-type">Industry experience</span>
+                <span class="cert-title">OJT Completion</span>
+                <span class="cert-text">Hands-on exposure to enterprise software and collaborative codebases.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="cert reveal-up" type="button" data-full="assets/img/animation-nc2.webp" data-title="Animation NC II" data-alt="Animation NC II national certificate">
+              <span class="cert-thumb"><img src="assets/img/animation-nc2.webp" width="1600" height="1279" loading="lazy" decoding="async" alt=""></span>
+              <span class="cert-body">
+                <span class="cert-type">National certification</span>
+                <span class="cert-title">Animation NC II</span>
+                <span class="cert-text">Principles of visual design, keyframing, and composition — supporting video &amp; motion work.</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <p class="section-eyebrow">Next step</p>
+        <h2 id="contact-title">Let's build something together.</h2>
+        <p>
+          Open to <strong>entry-level frontend</strong> roles — plus interactive web
+          and video editing opportunities. Download the CV, reach out on LinkedIn/GitHub, or send a short message below.
+        </p>
+
+        <div class="contact-grid">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Your name" maxlength="80">
+            </div>
+            <div class="form-row">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" maxlength="120">
+            </div>
+            <div class="form-row">
+              <label for="cf-msg">Message</label>
+              <textarea id="cf-msg" name="message" rows="4" required placeholder="Role, timeline, or how I can help…" maxlength="1000"></textarea>
+            </div>
+            <button class="btn btn-gold" type="submit" id="contact-submit">Send message</button>
+            <p class="form-note" id="form-status">Opens your email client with the message ready for <strong>cabillo.roel@dnsc.edu.ph</strong>.</p>
+          </form>
+
+          <div class="contact-aside">
+            <div class="contact-email-row">
+              <button type="button" class="btn btn-ghost copy-email" id="copy-email" data-email="cabillo.roel@dnsc.edu.ph" title="Copy email">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                <span>Copy email</span>
+              </button>
+            </div>
+            <ul class="contact-links">
+              <li><a class="btn btn-gold" href="assets/Roel-Cabillo-CV.pdf" download="Roel-Cabillo-CV.pdf">Download CV</a></li>
+              <li><a class="btn btn-ghost" href="https://linkedin.com/in/roelcabillo" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a class="btn btn-ghost" href="https://github.com/roelcabillo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a class="btn btn-ghost" href="https://facebook.com/roel.cabillo" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            </ul>
+            <p class="contact-avail">
+              <span class="availability-dot" aria-hidden="true"></span>
+              Available for entry-level roles
+            </p>
+            <p class="contact-kbd-hint">Tip: press <kbd>⌘</kbd><kbd>K</kbd> for quick actions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-mark" aria-hidden="true">RC</span>
+            <span class="brand-name">Roel Cabillo</span>
+          </a>
+          <p class="footer-tagline">Full-Stack Developer · Video Editor</p>
+          <p class="footer-avail">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Available for entry-level roles
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navigate</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="demos/index.html">Live demos</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="https://github.com/roelcabillo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/roelcabillo" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://facebook.com/roel.cabillo" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="assets/Roel-Cabillo-CV.pdf" download="Roel-Cabillo-CV.pdf">Download CV</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Focus</h3>
+          <ul class="footer-links footer-focus">
+            <li>Full-Stack Development</li>
+            <li>Interactive Web</li>
+            <li>Video Editing &amp; Motion</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Roel Cabillo. All rights reserved.</p>
+        <a href="#top" class="footer-top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SECTION DOTS ========== -->
+  <nav class="section-dots" id="section-dots" aria-label="Section navigation">
+    <a href="#home" data-section="home" title="Home"><span class="visually-hidden">Home</span></a>
+    <a href="#about" data-section="about" title="About"><span class="visually-hidden">About</span></a>
+    <a href="#skills" data-section="skills" title="Skills"><span class="visually-hidden">Skills</span></a>
+    <a href="#projects" data-section="projects" title="Projects"><span class="visually-hidden">Projects</span></a>
+    <a href="#experience" data-section="experience" title="Experience"><span class="visually-hidden">Experience</span></a>
+    <a href="#certificates" data-section="certificates" title="Certificates"><span class="visually-hidden">Certificates</span></a>
+    <a href="#contact" data-section="contact" title="Contact"><span class="visually-hidden">Contact</span></a>
+  </nav>
+
+  <!-- ========== COMMAND PALETTE ========== -->
+  <div class="cmd-overlay" id="cmd-overlay" hidden>
+    <div class="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-header">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="cmd-input" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+        <kbd class="cmd-esc">Esc</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CHATBOT ========== -->
+  <div class="chatbot" id="chatbot">
+    <button class="chatbot-toggle" type="button" aria-label="Open chat assistant" aria-expanded="false" aria-controls="chatbot-panel">
+      <svg class="chatbot-icon-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+      </svg>
+      <svg class="chatbot-icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+
+    <div class="chatbot-panel" id="chatbot-panel" role="dialog" aria-label="Portfolio assistant" hidden>
+      <div class="chatbot-header">
+        <div class="chatbot-header-info">
+          <span class="chatbot-avatar" aria-hidden="true">RC</span>
+          <div>
+            <strong>Portfolio Assistant</strong>
+            <span class="chatbot-status">Ask about skills, projects, CV</span>
+          </div>
+        </div>
+        <button class="chatbot-close" type="button" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="chatbot-messages" id="chatbot-messages" aria-live="polite"></div>
+
+      <div class="chatbot-suggestions" id="chatbot-suggestions">
+        <button type="button" data-q="What are your skills?">Skills</button>
+        <button type="button" data-q="Tell me about your projects">Projects</button>
+        <button type="button" data-q="How can I download your CV?">Download CV</button>
+        <button type="button" data-q="How can I contact you?">Contact</button>
+      </div>
+
+      <form class="chatbot-form" id="chatbot-form" autocomplete="off">
+        <label class="visually-hidden" for="chatbot-input">Your message</label>
+        <input type="text" id="chatbot-input" placeholder="Ask me anything…" maxlength="200">
+        <button type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Certificate lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-title"></h2>
+      <button class="lightbox-close" type="button" aria-label="Close certificate">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
+  <!-- Back to top (placed left of chatbot — no overlap) -->
+  <button class="back-top" id="back-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Live demo modal -->
+  <div class="demo-modal" id="demo-modal" hidden>
+    <div class="demo-modal-panel" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+      <div class="demo-modal-bar">
+        <h2 id="demo-modal-title">Live demo</h2>
+        <div class="demo-modal-actions">
+          <a class="btn btn-ghost btn-sm" id="demo-open-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+          <button type="button" class="demo-modal-close" id="demo-modal-close" aria-label="Close demo">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="demo-modal-frame-wrap">
+        <iframe id="demo-frame" title="Project live demo" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
